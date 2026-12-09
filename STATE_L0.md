@@ -322,3 +322,11 @@
 - **协议补充**：脚本在 8/10/13/25-gram 多档测量并按 band 分类命中 span；接续核验 n=10,13 双档均为 0。此前 `ibm_files` 解包 bug（dict 迭代返回 str key）已修正（`sorted({fn for fn,_ in ibm})`）。
 - **边界**：纯评测侧检查，未使用任何 IBM prompt/solution 文本参与训练；无新训练启动（§5 放行门槛未变）。
 - **产物**：`results/corpus_ibm_overlap_check.json`（NAS；多档重叠计数 + 判定 + 8-gram span 摘录）。脚本与 receipt 在 daemon 恢复后落盘复核。
+
+## 【L0 结晶摘要 · §264 无 bug SFT/SAPO 启动 harness 落地并 ASI4 实跑验收（2026-12-09，ASI4）】
+- **产物**：`train/harness_common.py`（271 行共享管线）+ `train/harness_sft.py`（157 行）+ `train/harness_sapo.py`（217 行）+ `train/reward_synth_run_orm.py`（§4 合成奖励 ORM，注册名 `synthrun`）。全部 py_compile OK；本地 14/14 单元检查通过。
+- **SFT 验收（ASI4 实跑）**：`--dry-run` ok:true（76 行纯合成语料，synthetic=True+reference_verified=True 硬泄漏闸）；`--smoke` ok:true — loss 0.50→0.55、grad_max 0.98（有限值）、checkpoint `sft_harness_out/v0-20261209-083158/checkpoint-2`（adapter 275 MB，sha256 ab8f4484…）。默认配方改为已验收低剂量 lr1e-5×40（§7 c40：hard 24/139、qhe 51/139，不退化）；高剂量 lr1e-4×200 灾难性配方不再是默认值。
+- **SAPO 验收（ASI4 实跑，§4 合规重写后）**：原 harness 默认数据集为 `make_dataset_qhe139`（train==val==139 冻结评测题，§17 已判泄漏）→ 已重写为纯合成 GRPO 数据集（提示来自 `synthetic_modern_corpus.jsonl`，硬泄漏闸同 SFT）+ 合成执行分层奖励（0.0 无码/0.1 不可跑/0.4 缺入口/0.6 入口失败/0.8 legacy API/1.0 modern 全过；legacy 封禁清单为 Qiskit 2.x 客观现实，非 IBM 派生）。`--dry-run` ok:true（判题解释器 qiskit 2.6.2；奖励探针 3/3 可区分：modern_pass=1.0 vs 空=0.0）；`--smoke` ok:true — 组内奖励方差真实存在（`SynthRunORM hist={0.1:3, 0.6:1}`、reward_std 0.25、frac_reward_zero_std 0.0 → advantage 非零，§5④ 门槛满足）、loss/grad 有限（grad_max 0.127）、params_changed:true（adapter sha 318ea443… ≠ warm ab8f4484…）、checkpoint `sapo_synth_out/v0-20261209-092221/checkpoint-2`。部署副本 sha256 与本地一致（9adc89b3…/f79cecd3…/b0c082e1…）。
+- **合规与边界**：两组 harness 均满足 §4（IBM-139 仅评测推理；SAPO 训练提示与奖励全部来自合成语料，零 IBM 文本/参考）；底座唯一 Qwen2.5-14B；仅 ASI4 执行；结果持久化 NAS `/root/work/quantum-gpt2`。本轮为 harness 落地与 §5④ 门槛验收，未启动正式训练轮（放行门槛未变）。
+- **传输层备注**：ASI4 守护 `/exec` 通道经 pod 停止→运行循环后恢复健康（`commandStatus:0`）；Jupyter `/lab` ingress 仍 503（workspace 服务未启动）但与作业通道无关——harness 经 `/exec` 提交，不依赖 Jupyter。
+- **下一步（首个动作）**：正式训练放行后，以 `harness_sft.py`（默认低剂量配方）+ `harness_sapo.py --warm <sft_ckpt>` 启动正式轮；判据 = 每轮可恢复 checkpoint + 开发集评分超此前最佳（§5⑤）。

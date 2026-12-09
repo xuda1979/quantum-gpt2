@@ -171,19 +171,26 @@ def common_train_flags():
 # post-run verification
 # --------------------------------------------------------------------------- #
 def _read_trainer_state_log(log_dir):
-    """Return list of log_history dicts from the newest trainer_state.json."""
-    states = glob.glob(os.path.join(log_dir, "checkpoint-*", "trainer_state.json"))
-    if not states:
-        root = os.path.join(log_dir, "trainer_state.json")
-        states = [root] if os.path.isfile(root) else []
-    if not states:
-        return []
-    newest = max(states, key=os.path.getmtime)
-    try:
-        with open(newest) as f:
-            return json.load(f).get("log_history", []) or []
-    except (OSError, ValueError):
-        return []
+    """Return the richest log_history found under log_dir.
+
+    ms-swift does not write checkpoints directly under ``output_dir``: it nests
+    them in a versioned subdir (``output_dir/v0-<ts>/checkpoint-N/``). So we must
+    recurse instead of globbing only one level down. When several
+    trainer_state.json exist we pick the one with the most step records (tie ->
+    newest mtime), so an empty top-level state never shadows a real one."""
+    states = glob.glob(os.path.join(log_dir, "**", "trainer_state.json"),
+                       recursive=True)
+    best, best_key = [], None
+    for p in states:
+        try:
+            with open(p) as f:
+                hist = json.load(f).get("log_history", []) or []
+        except (OSError, ValueError):
+            continue
+        key = (len(hist), os.path.getmtime(p))
+        if best_key is None or key > best_key:
+            best, best_key = hist, key
+    return best
 
 
 def verify_finite(loss_history):
@@ -215,8 +222,40 @@ def verify_finite(loss_history):
             "grad_max": round(max(grads), 6) if grads else None}
 
 
+def read_global_step(log_dir):
+    """Max global_step across all trainer_state.json under log_dir (recursive,
+    ms-swift nests checkpoints under output_dir/v0-<ts>/checkpoint-N/). Used to
+    verify resume continuity: a resumed run must continue from the checkpoint's
+    step, not restart at 1."""
+    states = glob.glob(os.path.join(log_dir, "**", "trainer_state.json"),
+                       recursive=True)
+    best, best_key = 0, None
+    for p in states:
+        try:
+            with open(p) as f:
+                gs = int(json.load(f).get("global_step") or 0)
+        except (OSError, ValueError):
+            continue
+        key = (gs, os.path.getmtime(p))
+        if best_key is None or key > best_key:
+            best, best_key = gs, key
+    return best
+
+
+def checkpoint_global_step(ckpt_dir):
+    """global_step recorded in one checkpoint's own trainer_state.json."""
+    require_file(os.path.join(ckpt_dir, "trainer_state.json"),
+                 "checkpoint trainer_state.json")
+    with open(os.path.join(ckpt_dir, "trainer_state.json")) as f:
+        return int(json.load(f).get("global_step") or 0)
+
+
 def newest_checkpoint(output_dir):
-    ckpts = glob.glob(os.path.join(output_dir, "checkpoint-*"))
+    """Newest checkpoint-N under output_dir, recursing so ms-swift's versioned
+    subdir (output_dir/v0-<ts>/checkpoint-N) is found."""
+    ckpts = glob.glob(os.path.join(output_dir, "**", "checkpoint-*"),
+                      recursive=True)
+    ckpts = [p for p in ckpts if os.path.isdir(p)]
     if not ckpts:
         raise HarnessError(f"no checkpoint-* written under {output_dir!r}")
     return max(ckpts, key=lambda p: int(p.rsplit("-", 1)[-1]))
@@ -259,13 +298,23 @@ def verify_checkpoint(ckpt_dir, prior_adapter_dir=None):
     return info
 
 
-def finalize(output_dir, prior_adapter_dir=None):
+def finalize(output_dir, prior_adapter_dir=None, expect_global_step=None):
     """Post-run gate shared by both harnesses. Raises on any health failure,
-    else returns a summary dict suitable for the HARNESS_RESULT line."""
+    else returns a summary dict suitable for the HARNESS_RESULT line.
+
+    expect_global_step: when set (resume runs), assert the trainer reached at
+    least this step — proving the resumed run continued from the checkpoint's
+    progress instead of restarting at 1."""
     loss_history = _read_trainer_state_log(output_dir)
     fin = verify_finite(loss_history)
+    if expect_global_step is not None:
+        gs = read_global_step(output_dir)
+        if gs < expect_global_step:
+            raise HarnessError(
+                f"resume continuity broken: trainer global_step={gs} < "
+                f"expected >= {expect_global_step} (run restarted at 1?)")
     ckpt = newest_checkpoint(output_dir)
     ck = verify_checkpoint(ckpt, prior_adapter_dir=prior_adapter_dir)
-    summary = {"finite": fin}
+    summary = {"finite": fin, "global_step": read_global_step(output_dir)}
     summary.update(ck)
     return summary

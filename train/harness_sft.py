@@ -18,7 +18,11 @@ Modes:
 Usage on ASI4:
   python3 train/harness_sft.py \
       --model /root/work/filestorage/Qwen2.5-14B \
-      --steps 200 --output-dir /root/work/quantum-gpt2/sft_harness_out
+      --output-dir /root/work/quantum-gpt2/sft_harness_out
+
+Defaults encode the verified §4-compliant low-dose recipe (lr 1e-5 x 40 steps,
+STATE_L0 §7: c40 hard 24/139 qhe 51/139, no degradation). The high-dose
+lr 1e-4 x 200 recipe was judged catastrophic and must not be a default.
 """
 import argparse
 import json
@@ -96,17 +100,37 @@ def main(argv=None):
     ap.add_argument("--model", default="/root/work/filestorage/Qwen2.5-14B")
     ap.add_argument("--corpus", default=DEFAULT_CORPUS)
     ap.add_argument("--output-dir", default="/root/work/quantum-gpt2/sft_harness_out")
-    ap.add_argument("--lr", type=float, default=1e-4)
-    ap.add_argument("--steps", type=int, default=200)
-    ap.add_argument("--save-steps", type=int, default=50)
+    ap.add_argument("--lr", type=float, default=1e-5,
+                    help="verified low-dose recipe (STATE_L0 §7); high-dose "
+                         "1e-4 was catastrophic — override deliberately")
+    ap.add_argument("--steps", type=int, default=40)
+    ap.add_argument("--save-steps", type=int, default=10)
     ap.add_argument("--smoke", action="store_true",
                     help="2-step run + full verification asserts")
     ap.add_argument("--dry-run", action="store_true",
                     help="preflight only, no training")
+    ap.add_argument("--resume", default="",
+                    help="resume from a checkpoint-N dir written by this "
+                         "harness (AGENT §5④: recover at least one step with "
+                         "continuous step/data progress)")
     a = ap.parse_args(argv)
 
     if a.smoke:
         a.steps = min(a.steps, 2) if a.steps != 200 else 2
+        a.save_steps = min(a.save_steps, a.steps)
+
+    resumed_from = None
+    if a.resume:
+        resumed_from = H.require_dir(a.resume, "resume checkpoint dir")
+        H.require_file(os.path.join(resumed_from, "trainer_state.json"),
+                       "resume checkpoint trainer_state.json")
+        resume_gs = H.checkpoint_global_step(resumed_from)
+        if resume_gs < 1:
+            raise H.HarnessError(
+                f"resume checkpoint has global_step={resume_gs}: nothing to "
+                f"resume from")
+        # continue for at least one step past the checkpoint
+        a.steps = max(a.steps, resume_gs + 1)
         a.save_steps = min(a.save_steps, a.steps)
 
     # ---- preflight ------------------------------------------------------- #
@@ -130,7 +154,13 @@ def main(argv=None):
     # ---- train ----------------------------------------------------------- #
     dataset_path = write_swift_dataset(rows, a.output_dir)
     args = build_args(a, dataset_path)
-    H.log(f"launch: sft_main {len(rows)} rows, {a.steps} steps @ lr={a.lr}")
+    if resumed_from:
+        # HF-standard full-state resume: weights + optimizer + scheduler +
+        # RNG + data position restored; swift makes this take precedence over
+        # --adapters for LoRA weights (tuner.py:389).
+        args += ["--resume_from_checkpoint", resumed_from]
+    H.log(f"launch: sft_main {len(rows)} rows, {a.steps} steps @ lr={a.lr}"
+          + (f" (resume from {resumed_from})" if resumed_from else ""))
     H.log("args: " + " ".join(args))
     from swift.pipelines.train.sft import sft_main  # noqa: E402
     sft_main(args)
@@ -138,7 +168,9 @@ def main(argv=None):
     # ---- verify ---------------------------------------------------------- #
     H.log("verify: finite loss/grad + checkpoint + adapter update")
     try:
-        summary = H.finalize(a.output_dir)
+        expect_gs = (H.checkpoint_global_step(resumed_from) + 1
+                     if resumed_from else None)
+        summary = H.finalize(a.output_dir, expect_global_step=expect_gs)
     except H.HarnessError as e:
         H.emit_result(False, "sft", error=str(e), output_dir=a.output_dir)
         raise

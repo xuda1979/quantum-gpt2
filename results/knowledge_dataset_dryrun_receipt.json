@@ -1,0 +1,61 @@
+{
+  "adapter_id": "dryrun",
+  "inputs": [
+    {
+      "path": "results/eval_dryrun_hard.json",
+      "sha256": "0ba3598cbef4defa45d98ac04140881c0e47cf50eff121486ca7af61dd67555d"
+    },
+    {
+      "path": "results/eval_dryrun_qhe.json",
+      "sha256": "b6aff22471a5a1392ee1861f874abda0271d6ef70fa54d82f980db91fba97b51"
+    }
+  ],
+  "kb": {
+    "path": "/Users/daxu/software/quantum-gpt2/train/knowledge_harness/kb_qiskit_1x_to_2x.jsonl",
+    "sha256": "39793b8495633d290f6d0467f88b366615992b0c1b052ba64e2a10e09c1c3499"
+  },
+  "runner": "local",
+  "failures": {
+    "n": 0,
+    "histogram": {},
+    "knowledge_failures": 0
+  },
+  "attest": {
+    "n_facts": 33,
+    "n_verified": 33,
+    "n_dropped": 0,
+    "drops": []
+  },
+  "emit": {
+    "targeted_facts": 0,
+    "by_reason": {},
+    "rows_by_family": {},
+    "uncovered_failures": 0,
+    "uncovered": []
+  },
+  "overlap": {
+    "verdict": "COMPLIANT_NO_PROBLEM_LEAKAGE",
+    "hard_n": 10,
+    "bands": {
+      "8": 0,
+      "10": 0,
+      "13": 0
+    },
+    "hit_examples": {
+      "8": [],
+      "10": [],
+      "13": []
+    },
+    "offending_rows": [],
+    "ibm_fields_checked": 834
+  },
+  "self_dedup": {
+    "duplicates": [],
+    "unique_rows": 0
+  },
+  "dataset": {
+    "path": "train/out/knowledge_dataset_dryrun.jsonl",
+    "n_rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

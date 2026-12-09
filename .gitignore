@@ -17,3 +17,7 @@ results/*.jsonl
 
 # Tool harness local state
 .future-code/
+
+# Local scratch: daemon logs and test venvs
+logs/*.log
+.e2b_test/.venv/

@@ -132,8 +132,16 @@ def check_torch_npu():
     harness can still be exercised off-box."""
     if "ASCEND_TOOLKIT_HOME" not in os.environ:
         return {"ascend": False, "reason": "ASCEND_TOOLKIT_HOME unset"}
-    import torch_npu  # noqa: F401
-    import torch
+    try:
+        import torch_npu  # noqa: F401
+        import torch
+    except ImportError as e:
+        # Probe interpreters (e.g. the manager's system-python3 wiring check on
+        # a box where ASCEND_TOOLKIT_HOME is exported) have no torch; surface
+        # it as HarnessError so --dry-run can record it instead of crashing.
+        raise HarnessError(
+            "ASCEND_TOOLKIT_HOME set but torch_npu/torch not importable in "
+            f"this interpreter ({sys.executable}): {e}")
     if not torch.npu.is_available():
         raise HarnessError("ASCEND_TOOLKIT_HOME set but torch.npu not available")
     return {"ascend": True, "npu_count": torch.npu.device_count()}

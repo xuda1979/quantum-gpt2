@@ -1,0 +1,50 @@
+{
+  "adapter": "dryrun",
+  "purpose": "next-round SAPO problem list (eval-driven)",
+  "inputs": [
+    {
+      "path": "/Users/daxu/software/quantum-gpt2/results/eval_dryrun_hard.json",
+      "sha256": "0ba3598cbef4defa45d98ac04140881c0e47cf50eff121486ca7af61dd67555d",
+      "envelopes": 1
+    },
+    {
+      "path": "/Users/daxu/software/quantum-gpt2/results/eval_dryrun_qhe.json",
+      "sha256": "b6aff22471a5a1392ee1861f874abda0271d6ef70fa54d82f980db91fba97b51",
+      "envelopes": 1
+    }
+  ],
+  "eval_summary": {
+    "n_problems": 0,
+    "styles": [
+      "hard_instruction",
+      "qhe_completion"
+    ],
+    "per_style": {
+      "hard_instruction": {
+        "total": 139,
+        "passed": 139,
+        "failed": 0
+      },
+      "qhe_completion": {
+        "total": 139,
+        "passed": 139,
+        "failed": 0
+      }
+    },
+    "driver_histogram": {}
+  },
+  "restrict": {
+    "mode": "none",
+    "allowed_ids": null
+  },
+  "selection": {
+    "eligible_before_limit": 0,
+    "dropped_by_restrict": 0,
+    "limit": 0,
+    "selected": 0,
+    "dropped_by_limit": 0
+  },
+  "n_dataset_rows": 0,
+  "problems": [],
+  "all_problems": []
+}

@@ -1,0 +1,61 @@
+{
+  "adapter_id": "refpass",
+  "inputs": [
+    {
+      "path": "results/eval_refpass_hard.json",
+      "sha256": "0c4615288df2d365c5da2b65d1653a4bd9641d5bd397d22e92e8eff71e39db34"
+    },
+    {
+      "path": "results/eval_refpass_qhe.json",
+      "sha256": "ac4bdd6f6168a465fdde8c7d74b6d6e962dd8ff802a173c140df6a0637142ac5"
+    }
+  ],
+  "kb": {
+    "path": "/Users/daxu/software/quantum-gpt2/train/knowledge_harness/kb_qiskit_1x_to_2x.jsonl",
+    "sha256": "39793b8495633d290f6d0467f88b366615992b0c1b052ba64e2a10e09c1c3499"
+  },
+  "runner": "local",
+  "failures": {
+    "n": 0,
+    "histogram": {},
+    "knowledge_failures": 0
+  },
+  "attest": {
+    "n_facts": 33,
+    "n_verified": 33,
+    "n_dropped": 0,
+    "drops": []
+  },
+  "emit": {
+    "targeted_facts": 0,
+    "by_reason": {},
+    "rows_by_family": {},
+    "uncovered_failures": 0,
+    "uncovered": []
+  },
+  "overlap": {
+    "verdict": "COMPLIANT_NO_PROBLEM_LEAKAGE",
+    "hard_n": 10,
+    "bands": {
+      "8": 0,
+      "10": 0,
+      "13": 0
+    },
+    "hit_examples": {
+      "8": [],
+      "10": [],
+      "13": []
+    },
+    "offending_rows": [],
+    "ibm_fields_checked": 834
+  },
+  "self_dedup": {
+    "duplicates": [],
+    "unique_rows": 0
+  },
+  "dataset": {
+    "path": "train/out/knowledge_dataset_refpass.jsonl",
+    "n_rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

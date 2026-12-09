@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "asi": {
+    "box_ports": { "ASI1": 20646, "ASI2": 19004, "ASI3": 20653 },
+    "exec_timeout_s": 600
+  },
+  "nas": {
+    "root": null,
+    "checkpoints_dir": null,
+    "adapters_dir": null,
+    "results_dir": "results"
+  },
+  "model": {
+    "base": "Qwen2.5-14B",
+    "adapter": null,
+    "endpoint": null,
+    "api_style": "openai",
+    "temperature": 0.8,
+    "max_tokens": 2048,
+    "chat_template": true
+  },
+  "training": {
+    "algorithm": "SAPO",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "learning_rate": 1e-5,
+    "beta": 0.1
+  },
+  "blocked": {
+    "asi_exec": "No /exec daemon reachable on localhost (swept 20500-20700 + 19004-19006). Needs daemon restart or correct host:port.",
+    "nas_root": "No NAS mount present (/Volumes holds only MobileOffice). Needs mount path.",
+    "adapter_weights": "Qwen3-27B base + existing adapters not yet located (requires ASI/NAS access)."
+  }
+}

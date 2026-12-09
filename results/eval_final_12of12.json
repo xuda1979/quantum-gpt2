@@ -1,0 +1,95 @@
+{
+  "model": "/root/work/filestorage/Qwen2.5-14B",
+  "adapter": "/root/work/quantum-gpt2/sft_v7_out/v1-20261203-023845/checkpoint-4",
+  "device": "npu:1",
+  "stub": "qwen25-14b-adapter-greedy-chat",
+  "passed": 12,
+  "total": 12,
+  "rate": 1.0,
+  "per_problem": [
+    {
+      "id": "bell",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 120
+    },
+    {
+      "id": "ghz3",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 136
+    },
+    {
+      "id": "ghz_n",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 153
+    },
+    {
+      "id": "uniform_super",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 140
+    },
+    {
+      "id": "w3",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 237
+    },
+    {
+      "id": "rx_param",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 136
+    },
+    {
+      "id": "swap_unitary",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 140
+    },
+    {
+      "id": "qft2",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 171
+    },
+    {
+      "id": "deutsch_jozsa",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 144
+    },
+    {
+      "id": "teleport_prep",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 120
+    },
+    {
+      "id": "unitary_synthesis_ry",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 128
+    },
+    {
+      "id": "measure_all_basis",
+      "mode": "dist",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 128
+    }
+  ]
+}

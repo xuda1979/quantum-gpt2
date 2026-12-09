@@ -1,0 +1,79 @@
+{
+  "passed": 1,
+  "total": 12,
+  "rate": 0.08333333333333333,
+  "per_problem": [
+    {
+      "id": "bell",
+      "mode": "statevector",
+      "passed": false,
+      "reason": "import/exec error"
+    },
+    {
+      "id": "ghz3",
+      "mode": "statevector",
+      "passed": false,
+      "reason": "case mismatch"
+    },
+    {
+      "id": "ghz_n",
+      "mode": "statevector",
+      "passed": false,
+      "reason": "no callable build()"
+    },
+    {
+      "id": "uniform_super",
+      "mode": "statevector",
+      "passed": false,
+      "reason": "no callable build()"
+    },
+    {
+      "id": "w3",
+      "mode": "statevector",
+      "passed": false,
+      "reason": "import/exec error"
+    },
+    {
+      "id": "rx_param",
+      "mode": "unitary",
+      "passed": false,
+      "reason": "case mismatch"
+    },
+    {
+      "id": "swap_unitary",
+      "mode": "unitary",
+      "passed": false,
+      "reason": "case mismatch"
+    },
+    {
+      "id": "qft2",
+      "mode": "unitary",
+      "passed": false,
+      "reason": "import/exec error"
+    },
+    {
+      "id": "deutsch_jozsa",
+      "mode": "unitary",
+      "passed": false,
+      "reason": "case mismatch"
+    },
+    {
+      "id": "teleport_prep",
+      "mode": "statevector",
+      "passed": false,
+      "reason": "case mismatch"
+    },
+    {
+      "id": "unitary_synthesis_ry",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass"
+    },
+    {
+      "id": "measure_all_basis",
+      "mode": "dist",
+      "passed": false,
+      "reason": "case mismatch"
+    }
+  ]
+}

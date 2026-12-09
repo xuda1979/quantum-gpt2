@@ -1,0 +1,19 @@
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated eval scratch workspace (recreated at runtime)
+grader/_qhe139_work/
+
+# Binary artifacts (must not be committed)
+*.qpy
+*.pt
+*.bin
+*.safetensors
+
+# Large raw rollout logs
+results/*.jsonl
+
+# Tool harness local state
+.future-code/

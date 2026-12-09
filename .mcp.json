@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "huanxin": {
+      "command": "node",
+      "args": [
+        "--experimental-strip-types",
+        "/Users/daxu/software/future-code/adapters/huanxin/mcp-server.ts"
+      ]
+    }
+  }
+}

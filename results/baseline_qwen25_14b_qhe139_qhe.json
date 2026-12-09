@@ -1,0 +1,1405 @@
+{
+  "model": "/root/work/filestorage/Qwen2.5-14B",
+  "device": "npu:0",
+  "style": "qhe_completion",
+  "stub": "qwen25-14b-greedy-chat-qhe139",
+  "passed": 46,
+  "total": 139,
+  "rate": 0.33093525179856115,
+  "task_slice": [
+    0,
+    139
+  ],
+  "per_task": [
+    {
+      "task_id": "qiskitHumanEval/0",
+      "entry_point": "create_quantum_circuit",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.87,
+      "gen_chars": 6421,
+      "code_chars": 217
+    },
+    {
+      "task_id": "qiskitHumanEval/1",
+      "entry_point": "run_bell_state_simulator",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_1.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.94,
+      "gen_chars": 944,
+      "code_chars": 807
+    },
+    {
+      "task_id": "qiskitHumanEval/2",
+      "entry_point": "create_bell_statevector",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "ost recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_2.py\", line 26, in <module>\n    check(create_bell_statevector)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_2.py\", line 24, in check\n    assert result.equiv(solution)\n           ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'equiv'\n",
+      "dt_exec_s": 0.88,
+      "gen_chars": 3930,
+      "code_chars": 559
+    },
+    {
+      "task_id": "qiskitHumanEval/3",
+      "entry_point": "create_ghz",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_3.py\", line 5, in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/__init__.py)\n",
+      "dt_exec_s": 0.81,
+      "gen_chars": 1307,
+      "code_chars": 1170
+    },
+    {
+      "task_id": "qiskitHumanEval/4",
+      "entry_point": "create_unitary_from_matrix",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.86,
+      "gen_chars": 827,
+      "code_chars": 690
+    },
+    {
+      "task_id": "qiskitHumanEval/5",
+      "entry_point": "create_state_prep",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.86,
+      "gen_chars": 323,
+      "code_chars": 186
+    },
+    {
+      "task_id": "qiskitHumanEval/6",
+      "entry_point": "create_state_prep",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.89,
+      "gen_chars": 4214,
+      "code_chars": 298
+    },
+    {
+      "task_id": "qiskitHumanEval/7",
+      "entry_point": "create_parametrized_gate",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.92,
+      "gen_chars": 416,
+      "code_chars": 279
+    },
+    {
+      "task_id": "qiskitHumanEval/8",
+      "entry_point": "rx_gate",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "didate_circuit = candidate(value=math.pi * 3 / 4)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_8.py\", line 14, in rx_gate\n    qc = qc.bind_parameters({theta: value})\n         ^^^^^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'bind_parameters'. Did you mean: 'num_parameters'?\n",
+      "dt_exec_s": 0.89,
+      "gen_chars": 551,
+      "code_chars": 414
+    },
+    {
+      "task_id": "qiskitHumanEval/9",
+      "entry_point": "create_efficientSU2",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "insert_barriers=True)\n/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_9.py:14: DeprecationWarning: The class ``qiskit.circuit.library.n_local.efficient_su2.EfficientSU2`` is deprecated as of Qiskit 2.1. It will be removed in Qiskit 3.0. Use the function qiskit.circuit.library.efficient_su2 instead.\n  solution = EfficientSU2(num_qubits=3, reps=1, insert_barriers=True)\n",
+      "dt_exec_s": 0.93,
+      "gen_chars": 382,
+      "code_chars": 245
+    },
+    {
+      "task_id": "qiskitHumanEval/10",
+      "entry_point": "create_operator",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "al_10.py\", line 30, in check\n    result = candidate()\n             ^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_10.py\", line 24, in create_operator\n    pass_manager = generate_preset_pass_manager(level=1)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: generate_preset_pass_manager() got an unexpected keyword argument 'level'\n",
+      "dt_exec_s": 0.89,
+      "gen_chars": 1053,
+      "code_chars": 916
+    },
+    {
+      "task_id": "qiskitHumanEval/11",
+      "entry_point": "get_statevector",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.91,
+      "gen_chars": 393,
+      "code_chars": 256
+    },
+    {
+      "task_id": "qiskitHumanEval/12",
+      "entry_point": "get_unitary",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.86,
+      "gen_chars": 665,
+      "code_chars": 528
+    },
+    {
+      "task_id": "qiskitHumanEval/13",
+      "entry_point": "custom_rotation_gate",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.89,
+      "gen_chars": 575,
+      "code_chars": 438
+    },
+    {
+      "task_id": "qiskitHumanEval/14",
+      "entry_point": "bell_each_shot",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_14.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.95,
+      "gen_chars": 1406,
+      "code_chars": 1269
+    },
+    {
+      "task_id": "qiskitHumanEval/15",
+      "entry_point": "noisy_bell",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_15.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeBelemV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.06,
+      "gen_chars": 1296,
+      "code_chars": 1159
+    },
+    {
+      "task_id": "qiskitHumanEval/16",
+      "entry_point": "transpile_circuit",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_16.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeAthensV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.05,
+      "gen_chars": 684,
+      "code_chars": 547
+    },
+    {
+      "task_id": "qiskitHumanEval/17",
+      "entry_point": "unroll_circuit",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.91,
+      "gen_chars": 761,
+      "code_chars": 624
+    },
+    {
+      "task_id": "qiskitHumanEval/18",
+      "entry_point": "transpile_circuit_noopt",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_18.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeSydneyV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.9,
+      "gen_chars": 931,
+      "code_chars": 794
+    },
+    {
+      "task_id": "qiskitHumanEval/19",
+      "entry_point": "transpile_circuit_maxopt",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_19.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeTorontoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.85,
+      "gen_chars": 1055,
+      "code_chars": 918
+    },
+    {
+      "task_id": "qiskitHumanEval/20",
+      "entry_point": "transpile_ghz_customlayout",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_20.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakePerth\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.89,
+      "gen_chars": 1140,
+      "code_chars": 1003
+    },
+    {
+      "task_id": "qiskitHumanEval/21",
+      "entry_point": "transpile_circuit_dense",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_21.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeOslo\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.87,
+      "gen_chars": 961,
+      "code_chars": 824
+    },
+    {
+      "task_id": "qiskitHumanEval/22",
+      "entry_point": "transpile_circuit_alap",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_22.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeAuckland\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.9,
+      "gen_chars": 1018,
+      "code_chars": 881
+    },
+    {
+      "task_id": "qiskitHumanEval/23",
+      "entry_point": "dj_constant_oracle",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.9,
+      "gen_chars": 452,
+      "code_chars": 315
+    },
+    {
+      "task_id": "qiskitHumanEval/24",
+      "entry_point": "dj_algorithm",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_24.py\", line 7, in <module>\n    from qiskit import QuantumCircuit, Aer, transpile\nImportError: cannot import name 'Aer' from 'qiskit' (/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/__init__.py)\n",
+      "dt_exec_s": 0.92,
+      "gen_chars": 1325,
+      "code_chars": 879
+    },
+    {
+      "task_id": "qiskitHumanEval/25",
+      "entry_point": "passmanager_Lookahead",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.91,
+      "gen_chars": 761,
+      "code_chars": 624
+    },
+    {
+      "task_id": "qiskitHumanEval/26",
+      "entry_point": "bell_dag",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_26.py\", line 27, in <module>\n    check(bell_dag)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_26.py\", line 24, in check\n    assert result.depth() == 3\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.85,
+      "gen_chars": 609,
+      "code_chars": 472
+    },
+    {
+      "task_id": "qiskitHumanEval/27",
+      "entry_point": "apply_op_back",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.9,
+      "gen_chars": 843,
+      "code_chars": 706
+    },
+    {
+      "task_id": "qiskitHumanEval/28",
+      "entry_point": "visualize_bell_states",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_28.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 1.57,
+      "gen_chars": 1051,
+      "code_chars": 820
+    },
+    {
+      "task_id": "qiskitHumanEval/30",
+      "entry_point": "plot_circuit_layout_bell",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 1.7,
+      "gen_chars": 732,
+      "code_chars": 595
+    },
+    {
+      "task_id": "qiskitHumanEval/31",
+      "entry_point": "sampler_qiskit",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_31.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 1.02,
+      "gen_chars": 1158,
+      "code_chars": 1021
+    },
+    {
+      "task_id": "qiskitHumanEval/32",
+      "entry_point": "estimator_qiskit",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_32.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Estimator\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.99,
+      "gen_chars": 1018,
+      "code_chars": 881
+    },
+    {
+      "task_id": "qiskitHumanEval/33",
+      "entry_point": "run_multiple_sampler",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_33.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler, SamplerOptions\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.82,
+      "gen_chars": 1393,
+      "code_chars": 1256
+    },
+    {
+      "task_id": "qiskitHumanEval/34",
+      "entry_point": "run_jobs_on_batch",
+      "difficulty": "difficult",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_34.py\", line 2, in <module>\n    from qiskit_ibm_runtime import Batch, Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.06,
+      "gen_chars": 1885,
+      "code_chars": 1748
+    },
+    {
+      "task_id": "qiskitHumanEval/35",
+      "entry_point": "run_circuit_with_dd_trex",
+      "difficulty": "difficult",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_35.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Estimator, EstimatorOptions\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.88,
+      "gen_chars": 1584,
+      "code_chars": 1447
+    },
+    {
+      "task_id": "qiskitHumanEval/36",
+      "entry_point": "bv_function",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.91,
+      "gen_chars": 451,
+      "code_chars": 314
+    },
+    {
+      "task_id": "qiskitHumanEval/37",
+      "entry_point": "bv_algorithm",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_37.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 1.0,
+      "gen_chars": 1066,
+      "code_chars": 929
+    },
+    {
+      "task_id": "qiskitHumanEval/38",
+      "entry_point": "create_quantum_circuit_based_h0_crz01_h1_cry10",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.85,
+      "gen_chars": 642,
+      "code_chars": 505
+    },
+    {
+      "task_id": "qiskitHumanEval/39",
+      "entry_point": "create_uniform_superposition",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.97,
+      "gen_chars": 455,
+      "code_chars": 318
+    },
+    {
+      "task_id": "qiskitHumanEval/40",
+      "entry_point": "init_random_3qubit",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_40.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 1.0,
+      "gen_chars": 1108,
+      "code_chars": 971
+    },
+    {
+      "task_id": "qiskitHumanEval/41",
+      "entry_point": "compose_op",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "le \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_41.py\", line 25, in check\n    result = candidate()\n             ^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_41.py\", line 13, in compose_op\n    XZ = Pauli(label='XZ')\n         ^^^^^^^^^^^^^^^^^\nTypeError: Pauli.__init__() got an unexpected keyword argument 'label'\n",
+      "dt_exec_s": 0.89,
+      "gen_chars": 678,
+      "code_chars": 541
+    },
+    {
+      "task_id": "qiskitHumanEval/42",
+      "entry_point": "combine_op",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "le \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_42.py\", line 17, in check\n    result = candidate()\n             ^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_42.py\", line 10, in combine_op\n    XX = Pauli(label='XX')\n         ^^^^^^^^^^^^^^^^^\nTypeError: Pauli.__init__() got an unexpected keyword argument 'label'\n",
+      "dt_exec_s": 0.85,
+      "gen_chars": 465,
+      "code_chars": 328
+    },
+    {
+      "task_id": "qiskitHumanEval/44",
+      "entry_point": "tensor_circuits",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "39_work/prog_qiskitHumanEval_44.py\", line 35, in <module>\n    check(tensor_circuits)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_44.py\", line 33, in check\n    assert Statevector.from_instruction(result).equiv(Statevector.from_instruction(tensored))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.92,
+      "gen_chars": 832,
+      "code_chars": 695
+    },
+    {
+      "task_id": "qiskitHumanEval/45",
+      "entry_point": "get_random_clifford",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.95,
+      "gen_chars": 360,
+      "code_chars": 223
+    },
+    {
+      "task_id": "qiskitHumanEval/46",
+      "entry_point": "get_random_linear_function",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_46.py\", line 41, in <module>\n    check(get_random_linear_function)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_46.py\", line 39, in check\n    raise AssertionError(\"n_qubits=0 must be rejected\")\nAssertionError: n_qubits=0 must be rejected\n",
+      "dt_exec_s": 0.85,
+      "gen_chars": 1209,
+      "code_chars": 485
+    },
+    {
+      "task_id": "qiskitHumanEval/47",
+      "entry_point": "random_coin_flip",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_47.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.99,
+      "gen_chars": 1339,
+      "code_chars": 1202
+    },
+    {
+      "task_id": "qiskitHumanEval/48",
+      "entry_point": "random_number_generator_unsigned_8bit",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_48.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 1.01,
+      "gen_chars": 1257,
+      "code_chars": 1120
+    },
+    {
+      "task_id": "qiskitHumanEval/49",
+      "entry_point": "simple_elitzur_vaidman",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "ne 851, in from_instruction\n    return Statevector._evolve_instruction(vec, instruction)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/quantum_info/states/statevector.py\", line 1040, in _evolve_instruction\n    raise QiskitError(\nqiskit.exceptions.QiskitError: 'Cannot apply instruction with classical bits: measure'\n",
+      "dt_exec_s": 0.83,
+      "gen_chars": 760,
+      "code_chars": 266
+    },
+    {
+      "task_id": "qiskitHumanEval/50",
+      "entry_point": "remove_gate_in_position",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_50.py\", line 26, in <module>\n    check(remove_gate_in_position)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_50.py\", line 24, in check\n    assert candidate(qc, 0)==expected_qc\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.91,
+      "gen_chars": 464,
+      "code_chars": 327
+    },
+    {
+      "task_id": "qiskitHumanEval/51",
+      "entry_point": "quantum_teleportation_circuit",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "eback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_51.py\", line 66, in <module>\n    check(quantum_teleportation_circuit)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_51.py\", line 53, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 1.01,
+      "gen_chars": 1506,
+      "code_chars": 1369
+    },
+    {
+      "task_id": "qiskitHumanEval/52",
+      "entry_point": "send_bits",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_52.py\", line 5, in <module>\n    from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/__init__.py)\n",
+      "dt_exec_s": 0.86,
+      "gen_chars": 1629,
+      "code_chars": 1031
+    },
+    {
+      "task_id": "qiskitHumanEval/53",
+      "entry_point": "xor_gate",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_53.py\", line 2, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.98,
+      "gen_chars": 1560,
+      "code_chars": 1423
+    },
+    {
+      "task_id": "qiskitHumanEval/54",
+      "entry_point": "and_gate",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_54.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.91,
+      "gen_chars": 1531,
+      "code_chars": 1394
+    },
+    {
+      "task_id": "qiskitHumanEval/55",
+      "entry_point": "or_gate",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_55.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.91,
+      "gen_chars": 1592,
+      "code_chars": 1455
+    },
+    {
+      "task_id": "qiskitHumanEval/56",
+      "entry_point": "not_gate",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_56.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 1.0,
+      "gen_chars": 858,
+      "code_chars": 721
+    },
+    {
+      "task_id": "qiskitHumanEval/57",
+      "entry_point": "create_swap_gate",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.9,
+      "gen_chars": 413,
+      "code_chars": 221
+    },
+    {
+      "task_id": "qiskitHumanEval/58",
+      "entry_point": "create_ch_gate",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "ent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_58.py\", line 27, in <module>\n    check(create_ch_gate)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_58.py\", line 24, in check\n    assert dict(result.count_ops()) == {'ry': 2, 'cx': 1}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.82,
+      "gen_chars": 380,
+      "code_chars": 243
+    },
+    {
+      "task_id": "qiskitHumanEval/59",
+      "entry_point": "create_cz_gate",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.88,
+      "gen_chars": 700,
+      "code_chars": 248
+    },
+    {
+      "task_id": "qiskitHumanEval/60",
+      "entry_point": "create_cy_gate",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "ceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_60.py\", line 29, in <module>\n    check(create_cy_gate)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_60.py\", line 27, in check\n    assert Operator(result) == Operator(CYGate())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.83,
+      "gen_chars": 747,
+      "code_chars": 261
+    },
+    {
+      "task_id": "qiskitHumanEval/61",
+      "entry_point": "create_quantum_circuit_with_one_qubit_and_measure",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.83,
+      "gen_chars": 570,
+      "code_chars": 433
+    },
+    {
+      "task_id": "qiskitHumanEval/62",
+      "entry_point": "bb84_senders_circuit",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.92,
+      "gen_chars": 818,
+      "code_chars": 552
+    },
+    {
+      "task_id": "qiskitHumanEval/63",
+      "entry_point": "bb84_circuit_generate_key",
+      "difficulty": "difficult",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_63.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 1.03,
+      "gen_chars": 1089,
+      "code_chars": 952
+    },
+    {
+      "task_id": "qiskitHumanEval/64",
+      "entry_point": "simons_algorithm",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_64.py\", line 48, in <module>\n    check(simons_algorithm)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_64.py\", line 34, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.96,
+      "gen_chars": 756,
+      "code_chars": 619
+    },
+    {
+      "task_id": "qiskitHumanEval/65",
+      "entry_point": "QFT",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_65.py\", line 33, in <module>\n    check(QFT)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_65.py\", line 31, in check\n    assert Operator(result).equiv(Operator(solution))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.92,
+      "gen_chars": 638,
+      "code_chars": 390
+    },
+    {
+      "task_id": "qiskitHumanEval/66",
+      "entry_point": "w_state",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_66.py\", line 6, in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/__init__.py)\n",
+      "dt_exec_s": 0.84,
+      "gen_chars": 1234,
+      "code_chars": 1097
+    },
+    {
+      "task_id": "qiskitHumanEval/67",
+      "entry_point": "chsh_circuit",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_67.py\", line 7, in <module>\n    from qiskit import execute\nImportError: cannot import name 'execute' from 'qiskit' (/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/__init__.py)\n",
+      "dt_exec_s": 0.88,
+      "gen_chars": 1096,
+      "code_chars": 959
+    },
+    {
+      "task_id": "qiskitHumanEval/68",
+      "entry_point": "zeno_elitzur_vaidman_bomb_tester",
+      "difficulty": "difficult",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_68.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.91,
+      "gen_chars": 1763,
+      "code_chars": 1626
+    },
+    {
+      "task_id": "qiskitHumanEval/69",
+      "entry_point": "create_quantum_circuit_based_h0_cs01_h1_csdg10",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.86,
+      "gen_chars": 774,
+      "code_chars": 637
+    },
+    {
+      "task_id": "qiskitHumanEval/70",
+      "entry_point": "create_quantum_circuit_based_h0_cswap012_h1_csdg10",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.91,
+      "gen_chars": 829,
+      "code_chars": 692
+    },
+    {
+      "task_id": "qiskitHumanEval/71",
+      "entry_point": "create_quantum_circuit_based_h0_csx01_h1",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "    result = candidate()\n             ^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_71.py\", line 12, in create_quantum_circuit_based_h0_csx01_h1\n    circuit.cu1(0.7853981633974483, 0, 1)  # Apply Controlled-\u00e2\u0088\u009aX gate to the first and second qubits\n    ^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'cu1'. Did you mean: 'cu'?\n",
+      "dt_exec_s": 0.8,
+      "gen_chars": 701,
+      "code_chars": 564
+    },
+    {
+      "task_id": "qiskitHumanEval/72",
+      "entry_point": "gate_if_clbits",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_72.py\", line 43, in <module>\n    check(gate_if_clbits)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_72.py\", line 24, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 1.0,
+      "gen_chars": 546,
+      "code_chars": 409
+    },
+    {
+      "task_id": "qiskitHumanEval/73",
+      "entry_point": "x_measurement",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.79,
+      "gen_chars": 528,
+      "code_chars": 391
+    },
+    {
+      "task_id": "qiskitHumanEval/74",
+      "entry_point": "split_circuit_at_barriers",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_74.py:15: DeprecationWarning: Treating CircuitInstruction as an iterable is deprecated legacy behavior since Qiskit 1.2, and will be removed in Qiskit 3.0. Instead, use the `operation`, `qubits` and `clbits` named attributes.\n  if isinstance(inst[0], Barrier):\n",
+      "dt_exec_s": 0.89,
+      "gen_chars": 833,
+      "code_chars": 696
+    },
+    {
+      "task_id": "qiskitHumanEval/75",
+      "entry_point": "circuit_to_bools",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_75.py\", line 10, in <module>\n    from qiskit.primitives import Sampler\nImportError: cannot import name 'Sampler' from 'qiskit.primitives' (/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/primitives/__init__.py)\n",
+      "dt_exec_s": 0.86,
+      "gen_chars": 873,
+      "code_chars": 736
+    },
+    {
+      "task_id": "qiskitHumanEval/76",
+      "entry_point": "create_hxh_pass",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "    ret = self.run(passmanager_ir)\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_76.py\", line 19, in run\n    if isinstance(node.op, ZGate) and not node.op.controlled:\n                                          ^^^^^^^^^^^^^^^^^^\nAttributeError: '_SingletonZGate' object has no attribute 'controlled'. Did you mean: 'control'?\n",
+      "dt_exec_s": 0.86,
+      "gen_chars": 962,
+      "code_chars": 825
+    },
+    {
+      "task_id": "qiskitHumanEval/77",
+      "entry_point": "circuit_from_probability_dist",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_77.py\", line 7, in <module>\n    from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/__init__.py)\n",
+      "dt_exec_s": 0.94,
+      "gen_chars": 1101,
+      "code_chars": 964
+    },
+    {
+      "task_id": "qiskitHumanEval/78",
+      "entry_point": "qft_no_swaps",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "le \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_78.py\", line 29, in check\n    response = candidate(num_qubits)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_78.py\", line 21, in qft_no_swaps\n    circuit.cp(np.pi / (2 ** (j - i)), j, i)\n               ^^\nNameError: name 'np' is not defined\n",
+      "dt_exec_s": 0.92,
+      "gen_chars": 682,
+      "code_chars": 545
+    },
+    {
+      "task_id": "qiskitHumanEval/79",
+      "entry_point": "count_instructions",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "(len(op) for op in circuit.data)\nTraceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_79.py\", line 23, in <module>\n    check(count_instructions)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_79.py\", line 15, in check\n    assert candidate(qc) == 1\n           ^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.82,
+      "gen_chars": 464,
+      "code_chars": 209
+    },
+    {
+      "task_id": "qiskitHumanEval/80",
+      "entry_point": "count_gates",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_80.py:14: DeprecationWarning: Treating CircuitInstruction as an iterable is deprecated legacy behavior since Qiskit 1.2, and will be removed in Qiskit 3.0. Instead, use the `operation`, `qubits` and `clbits` named attributes.\n  if isinstance(gate[0], Gate):\n",
+      "dt_exec_s": 0.83,
+      "gen_chars": 462,
+      "code_chars": 325
+    },
+    {
+      "task_id": "qiskitHumanEval/81",
+      "entry_point": "convert_qasm_string_to_quantum_circuit",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_81.py\", line 6, in <module>\n    from qiskit.qasm import Qasm\nImportError: cannot import name 'Qasm' from 'qiskit.qasm' (unknown location)\n",
+      "dt_exec_s": 0.94,
+      "gen_chars": 653,
+      "code_chars": 516
+    },
+    {
+      "task_id": "qiskitHumanEval/82",
+      "entry_point": "create_binary_serialization",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.89,
+      "gen_chars": 647,
+      "code_chars": 510
+    },
+    {
+      "task_id": "qiskitHumanEval/83",
+      "entry_point": "calculate_bell_state_properties",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "py\", line 35, in check\n    DensityMatrix, concurrence = candidate()\n                                 ^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_83.py\", line 22, in calculate_bell_state_properties\n    statevector = circuit.statevector()\n                  ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'statevector'\n",
+      "dt_exec_s": 0.9,
+      "gen_chars": 1069,
+      "code_chars": 932
+    },
+    {
+      "task_id": "qiskitHumanEval/85",
+      "entry_point": "convert_quantum_circuit_to_qasm_string",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.87,
+      "gen_chars": 390,
+      "code_chars": 253
+    },
+    {
+      "task_id": "qiskitHumanEval/87",
+      "entry_point": "quantum_circuit_with_delay",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_87.py\", line 6, in <module>\n    from qiskit.circuit.library import Delay\nImportError: cannot import name 'Delay' from 'qiskit.circuit.library' (/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/circuit/library/__init__.py)\n",
+      "dt_exec_s": 0.85,
+      "gen_chars": 513,
+      "code_chars": 376
+    },
+    {
+      "task_id": "qiskitHumanEval/88",
+      "entry_point": "create_conditional_circuit",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "raceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_88.py\", line 49, in <module>\n    check(create_conditional_circuit)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_88.py\", line 36, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.98,
+      "gen_chars": 683,
+      "code_chars": 546
+    },
+    {
+      "task_id": "qiskitHumanEval/89",
+      "entry_point": "create_controlled_hgate",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "k (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_89.py\", line 28, in <module>\n    check(create_controlled_hgate)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_89.py\", line 26, in check\n    assert Operator(qc).equiv(solution_circuit)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.89,
+      "gen_chars": 765,
+      "code_chars": 628
+    },
+    {
+      "task_id": "qiskitHumanEval/90",
+      "entry_point": "create_custom_controlled",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.88,
+      "gen_chars": 940,
+      "code_chars": 803
+    },
+    {
+      "task_id": "qiskitHumanEval/91",
+      "entry_point": "convert_circuit_to_instruction",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "ceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_91.py\", line 36, in <module>\n    check(convert_circuit_to_instruction)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_91.py\", line 34, in check\n    assert instruction.definition == circ\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.88,
+      "gen_chars": 829,
+      "code_chars": 692
+    },
+    {
+      "task_id": "qiskitHumanEval/92",
+      "entry_point": "calculate_stabilizer_state_info",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_92.py\", line 6\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "dt_exec_s": 0.05,
+      "gen_chars": 3912,
+      "code_chars": 3912
+    },
+    {
+      "task_id": "qiskitHumanEval/93",
+      "entry_point": "synthesize_clifford_circuit",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "ifford_greedy(clifford)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/synthesis/clifford/clifford_decompose_greedy.py\", line 54, in synth_clifford_greedy\n    synth_clifford_greedy_inner(clifford.tableau.astype(bool)),\n                                ^^^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'tableau'\n",
+      "dt_exec_s": 0.82,
+      "gen_chars": 738,
+      "code_chars": 601
+    },
+    {
+      "task_id": "qiskitHumanEval/94",
+      "entry_point": "convert_quantum_circuit_to_qasm_string",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "ter.py\", line 149, in out\n    self.require_now(feature)\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/utils/lazy_tester.py\", line 222, in require_now\n    raise MissingOptionalLibraryError(\nqiskit.exceptions.MissingOptionalLibraryError: \"The 'qiskit_qasm3_import' library is required to use 'loading from OpenQASM 3'. You can install it with 'pip install qiskit_qasm3_import'.\"\n",
+      "dt_exec_s": 0.9,
+      "gen_chars": 407,
+      "code_chars": 270
+    },
+    {
+      "task_id": "qiskitHumanEval/95",
+      "entry_point": "remove_barrier",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "er.run(circuit)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/transpiler/passes/utils/control_flow.py\", line 57, in out\n    for node in dag.control_flow_op_nodes():\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'control_flow_op_nodes'. Did you mean: '_control_flow_scopes'?\n",
+      "dt_exec_s": 0.93,
+      "gen_chars": 582,
+      "code_chars": 445
+    },
+    {
+      "task_id": "qiskitHumanEval/96",
+      "entry_point": "bell_state_noisy",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_96.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeKyoto\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.05,
+      "gen_chars": 1239,
+      "code_chars": 1102
+    },
+    {
+      "task_id": "qiskitHumanEval/99",
+      "entry_point": "remove_unassigned_parameterized_gates",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.8,
+      "gen_chars": 608,
+      "code_chars": 471
+    },
+    {
+      "task_id": "qiskitHumanEval/100",
+      "entry_point": "sol_kit_decomp",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": " 'tdg', 'h']))\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/transpiler/basepasses.py\", line 50, in __call__\n    pass_instance = type.__call__(cls, *args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: SolovayKitaev.__init__() got an unexpected keyword argument 'dense_subset'\n",
+      "dt_exec_s": 0.97,
+      "gen_chars": 621,
+      "code_chars": 484
+    },
+    {
+      "task_id": "qiskitHumanEval/101",
+      "entry_point": "get_graph_state",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_101.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeKyoto\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.05,
+      "gen_chars": 515,
+      "code_chars": 378
+    },
+    {
+      "task_id": "qiskitHumanEval/102",
+      "entry_point": "backend_with_least_instructions",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_102.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeKyoto, FakeKyiv, FakeAuckland\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.84,
+      "gen_chars": 1509,
+      "code_chars": 1372
+    },
+    {
+      "task_id": "qiskitHumanEval/103",
+      "entry_point": "fake_providers_v2_with_ecr",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_103.py\", line 2, in <module>\n    import qiskit_ibm_runtime.fake_provider as fake_provider\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.07,
+      "gen_chars": 912,
+      "code_chars": 709
+    },
+    {
+      "task_id": "qiskitHumanEval/104",
+      "entry_point": "backend_with_lowest_complexity",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_104.py\", line 11\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "dt_exec_s": 0.06,
+      "gen_chars": 3838,
+      "code_chars": 3838
+    },
+    {
+      "task_id": "qiskitHumanEval/105",
+      "entry_point": "initialize_cnot_dihedral",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.82,
+      "gen_chars": 727,
+      "code_chars": 590
+    },
+    {
+      "task_id": "qiskitHumanEval/106",
+      "entry_point": "compose_cnot_dihedral",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.86,
+      "gen_chars": 1053,
+      "code_chars": 916
+    },
+    {
+      "task_id": "qiskitHumanEval/107",
+      "entry_point": "compose_scalar_ops",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.85,
+      "gen_chars": 504,
+      "code_chars": 367
+    },
+    {
+      "task_id": "qiskitHumanEval/108",
+      "entry_point": "initialize_adjoint_and_compose",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "normalize=normalize)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/circuit/library/data_preparation/state_preparation.py\", line 109, in __init__\n    raise QiskitError(f\"Sum of amplitudes-squared is not 1, but {norm}.\")\nqiskit.exceptions.QiskitError: 'Sum of amplitudes-squared is not 1, but 2.0.'\n",
+      "dt_exec_s": 0.91,
+      "gen_chars": 1094,
+      "code_chars": 957
+    },
+    {
+      "task_id": "qiskitHumanEval/109",
+      "entry_point": "circuit",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "k (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_109.py\", line 37, in <module>\n    check(circuit)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_109.py\", line 35, in check\n    assert np.pi/2 - error <= theta <= np.pi/2 + error\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.82,
+      "gen_chars": 478,
+      "code_chars": 341
+    },
+    {
+      "task_id": "qiskitHumanEval/110",
+      "entry_point": "equivalent_clifford_circuit",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 1.09,
+      "gen_chars": 921,
+      "code_chars": 784
+    },
+    {
+      "task_id": "qiskitHumanEval/111",
+      "entry_point": "circuit",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "../grader/_qhe139_work/prog_qiskitHumanEval_111.py\", line 27, in <module>\n    check(circuit)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_111.py\", line 24, in check\n    assert candidate().num_parameters >= 2 , \"The circuit doesn't cover the bloch sphere.\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: The circuit doesn't cover the bloch sphere.\n",
+      "dt_exec_s": 0.86,
+      "gen_chars": 701,
+      "code_chars": 564
+    },
+    {
+      "task_id": "qiskitHumanEval/112",
+      "entry_point": "create_product_formula_circuit",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/quantum_info/operators/symplectic/sparse_pauli_op.py\", line 868, in <genexpr>\n    if any(isinstance(coeff, ParameterExpression) for (_, coeff) in obj):\n                                                      ^^^^^^^^^^\nValueError: not enough values to unpack (expected 2, got 1)\n",
+      "dt_exec_s": 0.86,
+      "gen_chars": 1509,
+      "code_chars": 1372
+    },
+    {
+      "task_id": "qiskitHumanEval/113",
+      "entry_point": "calculate_depth_after_barrier_removal",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.84,
+      "gen_chars": 922,
+      "code_chars": 785
+    },
+    {
+      "task_id": "qiskitHumanEval/114",
+      "entry_point": "create_and_modify_coupling_map",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.81,
+      "gen_chars": 686,
+      "code_chars": 549
+    },
+    {
+      "task_id": "qiskitHumanEval/115",
+      "entry_point": "create_target",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_115.py\", line 27\n    target.add_instruction(gate, {(i, (i+1)%2)): InstructionProperties(duration=20, error=0.02)})\n                                              ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '{'\n",
+      "dt_exec_s": 0.06,
+      "gen_chars": 1161,
+      "code_chars": 1024
+    },
+    {
+      "task_id": "qiskitHumanEval/116",
+      "entry_point": "synthesize_evolution_gate",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "/usr/local/python3.11.13/lib/python3.11/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:597: SparseEfficiencyWarning: splu converted its input to CSC format\n  return splu(A).solve\n/usr/local/python3.11.13/lib/python3.11/site-packages/scipy/sparse/linalg/_matfuncs.py:707: SparseEfficiencyWarning: spsolve is more efficient when sparse b is in the CSC matrix format\n  return spsolve(Q, P)\n",
+      "dt_exec_s": 1.21,
+      "gen_chars": 1049,
+      "code_chars": 912
+    },
+    {
+      "task_id": "qiskitHumanEval/117",
+      "entry_point": "decompose_unitary",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 1.72,
+      "gen_chars": 652,
+      "code_chars": 515
+    },
+    {
+      "task_id": "qiskitHumanEval/118",
+      "entry_point": "create_c3sx_circuit",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.9,
+      "gen_chars": 446,
+      "code_chars": 309
+    },
+    {
+      "task_id": "qiskitHumanEval/119",
+      "entry_point": "create_ripple_carry_adder_circuit",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 1.1,
+      "gen_chars": 828,
+      "code_chars": 691
+    },
+    {
+      "task_id": "qiskitHumanEval/120",
+      "entry_point": "create_diagonal_circuit",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": ".13/lib/python3.11/site-packages/qiskit/circuit/quantumcircuit.py\", line 2979, in append\n    for qarg, carg in broadcast_iter:\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/circuit/instruction.py\", line 465, in broadcast_arguments\n    raise CircuitError(\nqiskit.circuit.exceptions.CircuitError: 'The amount of qubit arguments 4 does not match the instruction expectation (2).'\n",
+      "dt_exec_s": 0.83,
+      "gen_chars": 569,
+      "code_chars": 432
+    },
+    {
+      "task_id": "qiskitHumanEval/121",
+      "entry_point": "conditional_two_qubit_circuit",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "ack (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_121.py\", line 41, in <module>\n    check(conditional_two_qubit_circuit)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_121.py\", line 25, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.86,
+      "gen_chars": 509,
+      "code_chars": 372
+    },
+    {
+      "task_id": "qiskitHumanEval/124",
+      "entry_point": "gen_noise_model",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_124.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeCairoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.06,
+      "gen_chars": 430,
+      "code_chars": 293
+    },
+    {
+      "task_id": "qiskitHumanEval/125",
+      "entry_point": "circ_to_gate",
+      "difficulty": "basic",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.86,
+      "gen_chars": 364,
+      "code_chars": 227
+    },
+    {
+      "task_id": "qiskitHumanEval/126",
+      "entry_point": "calculate_phase_difference_fidelity",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "\", line 29, in check\n    result = candidate()\n             ^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_126.py\", line 21, in calculate_phase_difference_fidelity\n    op2 = Operator(h_gate).multiply(np.exp(1j * np.pi / 2))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Operator' object has no attribute 'multiply'. Did you mean: '_multiply'?\n",
+      "dt_exec_s": 0.85,
+      "gen_chars": 902,
+      "code_chars": 699
+    },
+    {
+      "task_id": "qiskitHumanEval/127",
+      "entry_point": "random_circuit_depth",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_127.py\", line 22, in <module>\n    check(random_circuit_depth)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_127.py\", line 20, in check\n    assert result == qc\n           ^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 0.87,
+      "gen_chars": 553,
+      "code_chars": 416
+    },
+    {
+      "task_id": "qiskitHumanEval/128",
+      "entry_point": "conditional_quantum_circuit",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "nt call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_128.py\", line 56, in <module>\n    check(conditional_quantum_circuit)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_128.py\", line 34, in check\n    from qiskit_ibm_runtime import Sampler, SamplerOptions\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.96,
+      "gen_chars": 875,
+      "code_chars": 738
+    },
+    {
+      "task_id": "qiskitHumanEval/130",
+      "entry_point": "inv_circuit",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "re/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_130.py\", line 33, in check\n    qc_inv = candidate(n)\n             ^^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_130.py\", line 27, in inv_circuit\n    inv_qc = Operator(qc).inverse().data\n             ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Operator' object has no attribute 'inverse'\n",
+      "dt_exec_s": 0.93,
+      "gen_chars": 904,
+      "code_chars": 767
+    },
+    {
+      "task_id": "qiskitHumanEval/131",
+      "entry_point": "backend_info",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_131.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeCairoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.06,
+      "gen_chars": 555,
+      "code_chars": 418
+    },
+    {
+      "task_id": "qiskitHumanEval/132",
+      "entry_point": "run_batched_random_circuits",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_132.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Batch, Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.91,
+      "gen_chars": 1178,
+      "code_chars": 1041
+    },
+    {
+      "task_id": "qiskitHumanEval/135",
+      "entry_point": "noise_model_with_readouterror",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_135.py\", line 31, in <module>\n    check(noise_model_with_readouterror)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_135.py\", line 27, in check\n    assert qubit0_error[\"probabilities\"] == [[0.7, 0.3], [0.2, 0.8]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "dt_exec_s": 1.08,
+      "gen_chars": 599,
+      "code_chars": 396
+    },
+    {
+      "task_id": "qiskitHumanEval/136",
+      "entry_point": "pure_states",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 2.39,
+      "gen_chars": 801,
+      "code_chars": 429
+    },
+    {
+      "task_id": "qiskitHumanEval/137",
+      "entry_point": "entanglement_dataset",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": " last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_137.py\", line 28, in <module>\n    check(entanglement_dataset)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_137.py\", line 23, in check\n    assert len(can_list) == 10, \"Length of list is not 10\"\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: Length of list is not 10\n",
+      "dt_exec_s": 25.91,
+      "gen_chars": 1008,
+      "code_chars": 591
+    },
+    {
+      "task_id": "qiskitHumanEval/138",
+      "entry_point": "mutual_information_dataset",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "\", line 14, in mutual_information_dataset\n    if mutual_information(rho, rho) > epsilon:\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/quantum_info/states/measures.py\", line 159, in mutual_information\n    raise QiskitError(\"Input must be a bipartite quantum state.\")\nqiskit.exceptions.QiskitError: 'Input must be a bipartite quantum state.'\n",
+      "dt_exec_s": 0.91,
+      "gen_chars": 990,
+      "code_chars": 530
+    },
+    {
+      "task_id": "qiskitHumanEval/139",
+      "entry_point": "schmidt_test",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "e139_work/prog_qiskitHumanEval_139.py\", line 17, in check\n    schmidt_decomp = candidate(rs, qargs)\n                     ^^^^^^^^^^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_139.py\", line 10, in schmidt_test\n    coeffs, left, right = schmidt_decomposition(data, qargs_B)\n    ^^^^^^^^^^^^^^^^^^^\nValueError: too many values to unpack (expected 3)\n",
+      "dt_exec_s": 0.87,
+      "gen_chars": 450,
+      "code_chars": 313
+    },
+    {
+      "task_id": "qiskitHumanEval/140",
+      "entry_point": "shannon_entropy_data",
+      "difficulty": "basic",
+      "passed": false,
+      "stderr_tail": "_work/prog_qiskitHumanEval_140.py\", line 15, in shannon_entropy_data\n    if shannon_entropy(p) > epsilon:\n       ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/quantum_info/states/utils.py\", line 121, in shannon_entropy\n    if 0 < x < 1:\n       ^^^^^^^^^\nValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()\n",
+      "dt_exec_s": 0.88,
+      "gen_chars": 551,
+      "code_chars": 414
+    },
+    {
+      "task_id": "qiskitHumanEval/141",
+      "entry_point": "anticommutators",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "thon3.11/site-packages/qiskit/quantum_info/operators/symplectic/pauli.py\", line 490, in compose\n    other = Pauli(other)\n            ^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/quantum_info/operators/symplectic/pauli.py\", line 203, in __init__\n    raise QiskitError(\"Invalid input data for Pauli.\")\nqiskit.exceptions.QiskitError: 'Invalid input data for Pauli.'\n",
+      "dt_exec_s": 0.81,
+      "gen_chars": 649,
+      "code_chars": 512
+    },
+    {
+      "task_id": "qiskitHumanEval/142",
+      "entry_point": "purity_dataset",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.86,
+      "gen_chars": 521,
+      "code_chars": 384
+    },
+    {
+      "task_id": "qiskitHumanEval/143",
+      "entry_point": "fidelity_dataset",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "",
+      "dt_exec_s": 0.94,
+      "gen_chars": 694,
+      "code_chars": 557
+    },
+    {
+      "task_id": "qiskitHumanEval/144",
+      "entry_point": "concurrence_dataset",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "prog_qiskitHumanEval_144.py\", line 13, in concurrence_dataset\n    while concurrence(rho) != 0:\n          ^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/quantum_info/states/measures.py\", line 216, in concurrence\n    raise QiskitError(\"Input density matrix must be a 2-qubit state.\")\nqiskit.exceptions.QiskitError: 'Input density matrix must be a 2-qubit state.'\n",
+      "dt_exec_s": 1.17,
+      "gen_chars": 530,
+      "code_chars": 393
+    },
+    {
+      "task_id": "qiskitHumanEval/145",
+      "entry_point": "qft_inverse",
+      "difficulty": "intermediate",
+      "passed": true,
+      "stderr_tail": "ntum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_145.py:21: DeprecationWarning: The class ``qiskit.circuit.library.basis_change.qft.QFT`` is deprecated as of Qiskit 2.1. It will be removed in Qiskit 3.0. ('Use qiskit.circuit.library.QFTGate or qiskit.synthesis.qft.synth_qft_full instead, for access to all previous arguments.',)\n  test_circ = QFT(5, approximation_degree=0, inverse=True)\n",
+      "dt_exec_s": 0.87,
+      "gen_chars": 394,
+      "code_chars": 257
+    },
+    {
+      "task_id": "qiskitHumanEval/147",
+      "entry_point": "mcy",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "packages/qiskit/circuit/quantumcircuit.py\", line 2974, in append\n    operation.broadcast_arguments(expanded_qargs, expanded_cargs)\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/circuit/gate.py\", line 244, in broadcast_arguments\n    raise CircuitError(\nqiskit.circuit.exceptions.CircuitError: 'The amount of qubit(5)/clbit(0) arguments does not match the gate expectation (4).'\n",
+      "dt_exec_s": 0.93,
+      "gen_chars": 433,
+      "code_chars": 296
+    },
+    {
+      "task_id": "qiskitHumanEval/148",
+      "entry_point": "swap_map",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_148.py\", line 4, in <module>\n    from qiskit_ibm_runtime import IBMBackend\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n",
+      "dt_exec_s": 0.93,
+      "gen_chars": 667,
+      "code_chars": 530
+    },
+    {
+      "task_id": "qiskitHumanEval/149",
+      "entry_point": "most_common_result",
+      "difficulty": "intermediate",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_149.py\", line 6, in <module>\n    from qiskit import QuantumCircuit, Aer, execute\nImportError: cannot import name 'Aer' from 'qiskit' (/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/__init__.py)\n",
+      "dt_exec_s": 0.88,
+      "gen_chars": 1601,
+      "code_chars": 1098
+    },
+    {
+      "task_id": "qiskitHumanEval/150",
+      "entry_point": "for_loop_circuit",
+      "difficulty": "difficult",
+      "passed": false,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_150.py\", line 16, in <module>\n    from qiskit.circuit.control_flow import ForLoopOp\nModuleNotFoundError: No module named 'qiskit.circuit.control_flow'\n",
+      "dt_exec_s": 0.91,
+      "gen_chars": 1796,
+      "code_chars": 1659
+    }
+  ]
+}

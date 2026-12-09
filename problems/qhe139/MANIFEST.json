@@ -1,0 +1,25 @@
+{
+ "card": "C-10609",
+ "title": "IBM Qiskit HumanEval 139 frozen benchmark (dual prompt style)",
+ "frozen_utc": "2026-10-29T07:16:03Z",
+ "source": "qiskit-community/qiskit-human-eval (IBM), arXiv 2406.14712; local fixed modern-v1 revision",
+ "tasks": 139,
+ "styles": {
+  "qhe_completion": "HumanEval-style: prompt is code prefix with signature + docstring; model completes",
+  "hard_instruction": "standalone natural-language instruction; model writes full function"
+ },
+ "runtime": "qiskit>=2.6 + qiskit-aer (box: qiskit 2.6.1)",
+ "files": {
+  "qiskit_humaneval_139_qhe_completion.jsonl": {
+   "sha256": "697c39d18126daf777dde00ec3d765f0f23c6c11773d2df8fb2481f870d36211",
+   "bytes": 171601,
+   "rows": 139
+  },
+  "qiskit_humaneval_139_hard_instruction.jsonl": {
+   "sha256": "6eee6cea443d2b1ed4d0e9e4ec6859d0cb3e0b1c4e60e71a2cf50cdc2c5aa81a",
+   "bytes": 202441,
+   "rows": 139
+  }
+ },
+ "no_fabrication": true
+}

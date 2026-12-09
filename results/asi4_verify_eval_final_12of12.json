@@ -1,0 +1,108 @@
+{
+  "model": "/root/work/filestorage/Qwen2.5-14B",
+  "adapter": "/root/work/quantum-gpt2/sft_v7_out/v1-20261203-023845/checkpoint-4",
+  "device": "npu:0",
+  "stub": "qwen25-14b-adapter-greedy-chat",
+  "chat_template": true,
+  "passed": 12,
+  "total": 12,
+  "rate": 1.0,
+  "per_problem": [
+    {
+      "id": "bell",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 120,
+      "raw_tail": "from qiskit import QuantumCircuit\n\ndef build():\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(0, 1)\n    return qc\n```"
+    },
+    {
+      "id": "ghz3",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 136,
+      "raw_tail": "from qiskit import QuantumCircuit\n\ndef build():\n    qc = QuantumCircuit(3)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.cx(0, 2)\n    return qc\n```"
+    },
+    {
+      "id": "ghz_n",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 153,
+      "raw_tail": "from qiskit import QuantumCircuit\n\ndef build(n):\n    qc = QuantumCircuit(n)\n    qc.h(0)\n    for i in range(1, n):\n        qc.cx(i-1, i)\n    return qc\n```"
+    },
+    {
+      "id": "uniform_super",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 140,
+      "raw_tail": "from qiskit import QuantumCircuit\n\ndef build(n):\n    qc = QuantumCircuit(n)\n    for qubit in range(n):\n        qc.h(qubit)\n    return qc\n```"
+    },
+    {
+      "id": "w3",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 237,
+      "raw_tail": "ort numpy as np\n\ndef build():\n    qc = QuantumCircuit(3)\n    theta = 2 * np.arccos(1 / np.sqrt(3))\n    qc.ry(theta, 0)\n    qc.cx(0, 1)\n    qc.cry(2 * np.arccos(1 / np.sqrt(2)), 1, 2)\n    return qc\n```"
+    },
+    {
+      "id": "rx_param",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 136,
+      "raw_tail": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef build(theta):\n    qc = QuantumCircuit(1)\n    qc.rx(theta, 0)\n    return qc\n```"
+    },
+    {
+      "id": "swap_unitary",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 140,
+      "raw_tail": "from qiskit import QuantumCircuit\n\ndef build():\n    qc = QuantumCircuit(2)\n    qc.cx(0, 1)\n    qc.cx(1, 0)\n    qc.cx(0, 1)\n    return qc\n```"
+    },
+    {
+      "id": "qft2",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 171,
+      "raw_tail": "from qiskit import QuantumCircuit\nfrom qiskit.circuit.library import QFT\n\ndef build():\n    qc = QuantumCircuit(2)\n    qc.append(QFT(2).to_gate(), [0, 1])\n    return qc\n```"
+    },
+    {
+      "id": "deutsch_jozsa",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 144,
+      "raw_tail": "from qiskit import QuantumCircuit\n\ndef build(n, balanced):\n    qc = QuantumCircuit(n + 1)\n    if balanced:\n        qc.cx(0, n)\n    return qc\n```"
+    },
+    {
+      "id": "teleport_prep",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 120,
+      "raw_tail": "from qiskit import QuantumCircuit\n\ndef build():\n    qc = QuantumCircuit(3)\n    qc.h(1)\n    qc.cx(1, 2)\n    return qc\n```"
+    },
+    {
+      "id": "unitary_synthesis_ry",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 128,
+      "raw_tail": "from qiskit import QuantumCircuit\n\ndef build(a, b):\n    qc = QuantumCircuit(2)\n    qc.ry(a, 0)\n    qc.ry(b, 1)\n    return qc\n```"
+    },
+    {
+      "id": "measure_all_basis",
+      "mode": "dist",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 128,
+      "raw_tail": "from qiskit import QuantumCircuit\n\ndef build():\n    qc = QuantumCircuit(1, 1)\n    qc.h(0)\n    qc.measure(0, 0)\n    return qc\n```"
+    }
+  ]
+}

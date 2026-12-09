@@ -1,0 +1,122 @@
+"""Execute a candidate `build` implementation and grade it against a problem.
+
+Sandboxing: candidates run in a subprocess with a wall-clock timeout. We do not
+claim OS-level isolation (no container/network jail available in this repo); the
+threat model is a well-behaved-but-wrong model, not an adversary.
+
+Public API:
+    run_candidate(source, problem) -> dict(passed, reason, per_case)
+"""
+import json
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+
+_GRADE_SNIPPET = r'''
+import json, sys, traceback
+sys.path.insert(0, {repo!r})
+from problems.dataset import get
+import grader.qcheck as Q
+
+prob = get({pid!r})
+src_path = {src!r}
+ns = {{}}
+fail = None
+try:
+    code = open(src_path).read()
+    exec(compile(code, "candidate.py", "exec"), ns)
+except Exception:
+    print(json.dumps({{"passed": False, "reason": "import/exec error",
+                      "detail": traceback.format_exc(limit=3),
+                      "per_case": []}}))
+    sys.exit(0)
+
+if "build" not in ns or not callable(ns["build"]):
+    print(json.dumps({{"passed": False, "reason": "no callable build()",
+                      "detail": "", "per_case": []}}))
+    sys.exit(0)
+
+ref_ns = {{}}
+exec(compile(prob["reference"], "reference.py", "exec"), ref_ns)
+ref = ref_ns["build"]
+cmp = {{"statevector": Q.statevector_equiv,
+        "unitary": Q.unitary_equiv,
+        "dist": Q.bitstring_dist_equiv}}[prob["mode"]]
+
+per_case = []
+ok = True
+for args in prob["cases"]:
+    rec = {{"args": args}}
+    try:
+        cand = ns["build"](*args)
+        gold = ref(*args)
+        good = bool(cmp(cand, gold))
+        rec["passed"] = good
+        if not good:
+            rec["detail"] = "mismatch (mode=%s)" % prob["mode"]
+    except Exception:
+        rec["passed"] = False
+        rec["detail"] = traceback.format_exc(limit=2)
+    per_case.append(rec)
+    ok = ok and rec["passed"]
+
+print(json.dumps({{"passed": ok,
+                  "reason": "all cases pass" if ok else "case mismatch",
+                  "detail": "", "per_case": per_case}}))
+'''
+
+
+def run_candidate(source, problem, timeout=30):
+    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
+        f.write(source)
+        src_path = f.name
+    try:
+        snippet = _GRADE_SNIPPET.format(repo=REPO, pid=problem["id"], src=src_path)
+        with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as g:
+            g.write(snippet)
+            grader_path = g.name
+        try:
+            proc = subprocess.run(
+                [sys.executable, grader_path],
+                capture_output=True, text=True, timeout=timeout,
+                cwd=REPO,
+            )
+        except subprocess.TimeoutExpired:
+            return {"passed": False, "reason": "timeout",
+                    "detail": f"exceeded {timeout}s", "per_case": []}
+        finally:
+            os.unlink(grader_path)
+        out = (proc.stdout or "").strip().splitlines()
+        if not out:
+            return {"passed": False, "reason": "no output",
+                    "detail": (proc.stderr or "")[-2000:], "per_case": []}
+        try:
+            return json.loads(out[-1])
+        except json.JSONDecodeError:
+            return {"passed": False, "reason": "unparseable grader output",
+                    "detail": (proc.stdout or "")[-2000:], "per_case": []}
+    finally:
+        os.unlink(src_path)
+
+
+if __name__ == "__main__":
+    # Self-test: every reference implementation must score 100%, and a
+    # deliberately broken one must fail. This is the grader's own unit test.
+    import problems.dataset as D
+    allok = True
+    print(f"{'problem':<22} {'ref':<6} {'broken':<7}")
+    for p in D.PROBLEMS:
+        ref_res = run_candidate(p["reference"], p)
+        broken_res = run_candidate(p["template"], p)  # starter = incomplete
+        ref_ok = ref_res["passed"]
+        broken_ok = not broken_res["passed"]
+        allok = allok and ref_ok and broken_ok
+        print(f"{p['id']:<22} {str(ref_ok):<6} {str(broken_ok):<7}"
+              + ("" if ref_ok else f"  <-- REF FAILED: {ref_res['reason']}"))
+    print("\nSELFTEST:", "PASS" if allok else "FAIL")
+    sys.exit(0 if allok else 1)

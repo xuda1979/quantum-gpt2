@@ -1,0 +1,96 @@
+{
+  "model": "/root/work/filestorage/Qwen2.5-14B",
+  "device": "npu:0",
+  "stub": "qwen25-14b-greedy-chat",
+  "chat_template": true,
+  "passed": 8,
+  "total": 12,
+  "rate": 0.6666666666666666,
+  "per_problem": [
+    {
+      "id": "bell",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 130
+    },
+    {
+      "id": "ghz3",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 146
+    },
+    {
+      "id": "ghz_n",
+      "mode": "statevector",
+      "passed": false,
+      "reason": "case mismatch",
+      "gen_chars": 176
+    },
+    {
+      "id": "uniform_super",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 150
+    },
+    {
+      "id": "w3",
+      "mode": "statevector",
+      "passed": false,
+      "reason": "case mismatch",
+      "gen_chars": 235
+    },
+    {
+      "id": "rx_param",
+      "mode": "statevector",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 146
+    },
+    {
+      "id": "swap_unitary",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 150
+    },
+    {
+      "id": "qft2",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 181
+    },
+    {
+      "id": "deutsch_jozsa",
+      "mode": "unitary",
+      "passed": false,
+      "reason": "case mismatch",
+      "gen_chars": 421
+    },
+    {
+      "id": "teleport_prep",
+      "mode": "statevector",
+      "passed": false,
+      "reason": "case mismatch",
+      "gen_chars": 158
+    },
+    {
+      "id": "unitary_synthesis_ry",
+      "mode": "unitary",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 208
+    },
+    {
+      "id": "measure_all_basis",
+      "mode": "measure",
+      "passed": true,
+      "reason": "all cases pass",
+      "gen_chars": 138
+    }
+  ],
+  "note": "raw_tail full text in authoritative file on ASI1"
+}

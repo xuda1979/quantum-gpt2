@@ -48,8 +48,8 @@ def test_classify_skips_passed():
 
 def test_kb_loads_and_is_unique():
     facts = kb.load_kb(DEFAULT_KB)
-    assert len(facts) == 20
-    assert len({f.id for f in facts}) == 20
+    assert len(facts) >= 20
+    assert len({f.id for f in facts}) == len(facts)
     for f in facts:
         assert f.answer and f.rule and f.symbol
 

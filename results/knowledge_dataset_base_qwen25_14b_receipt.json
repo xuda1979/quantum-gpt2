@@ -12,7 +12,7 @@
   ],
   "kb": {
     "path": "/Users/daxu/software/quantum-gpt2/train/knowledge_harness/kb_qiskit_1x_to_2x.jsonl",
-    "sha256": "fa3eb8a33d8098ea8cac4bda693f71fc057d013b34a627c4198a70c5474631f5"
+    "sha256": "39793b8495633d290f6d0467f88b366615992b0c1b052ba64e2a10e09c1c3499"
   },
   "runner": "local",
   "failures": {
@@ -31,37 +31,255 @@
     "knowledge_failures": 148
   },
   "attest": {
-    "n_facts": 20,
-    "n_verified": 20,
+    "n_facts": 33,
+    "n_verified": 33,
     "n_dropped": 0,
     "drops": []
   },
   "emit": {
-    "targeted_facts": 20,
+    "targeted_facts": 26,
     "by_reason": {
-      "symbol_in_stderr": 18,
-      "class_match": 2
+      "symbol_in_stderr": 26
     },
     "rows_by_family": {
-      "rewrite": 20,
-      "qa": 20
-    }
+      "rewrite": 26,
+      "qa": 26
+    },
+    "uncovered_failures": 30,
+    "uncovered": [
+      {
+        "task_id": "qiskitHumanEval/27",
+        "cls": "type_error",
+        "evidence": {},
+        "stderr_tail": "all last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_27.py\", line 25, in <module>\n    print(apply_op_back())\n          ^^^^^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_27.py\", line 20, in apply_op_back\n    dag.apply_operation_back(HGate(), [0], [])\nTypeError: 'int' object is not an instance of 'Qubit'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/40",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_40.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/72",
+        "cls": "attribute_error",
+        "evidence": {
+          "attribute": "c_if"
+        },
+        "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_72.py\", line 21, in <module>\n    gate_if_clbits(qc, HGate(), [0, 1, 2], [0, 1, 2])\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_72.py\", line 9, in gate_if_clbits\n    circuit.c_if(clbit, gate)\n    ^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'c_if'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/81",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_81.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/103",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_103.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/104",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_104.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/111",
+        "cls": "type_error",
+        "evidence": {},
+        "stderr_tail": "/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_111.py\", line 30, in <module>\n    check(circuit)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_111.py\", line 27, in check\n    assert candidate().num_parameters >= 2 , \"The circuit doesn't cover the bloch sphere.\"\n           ^^^^^^^^^^^\nTypeError: 'QuantumCircuit' object is not callable\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/115",
+        "cls": "kwarg_error",
+        "evidence": {
+          "kwarg": "qubits"
+        },
+        "stderr_tail": "File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_115.py\", line 27, in <module>\n    target = create_target()\n             ^^^^^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_115.py\", line 5, in create_target\n    target.add_instruction(\nTypeError: Target.add_instruction() got an unexpected keyword argument 'qubits'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/127",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit.providers.aer"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_127.py\", line 2, in <module>\n    from qiskit.providers.aer import QasmSimulator\nModuleNotFoundError: No module named 'qiskit.providers.aer'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/130",
+        "cls": "type_error",
+        "evidence": {},
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_130.py\", line 43, in <module>\n    check(inv_circuit)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_130.py\", line 29, in check\n    qc_inv = candidate(n)\n             ^^^^^^^^^^^^\nTypeError: 'QuantumCircuit' object is not callable\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/135",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit.providers.aer"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_135.py\", line 1, in <module>\n    from qiskit.providers.aer.noise import NoiseModel, ReadoutError\nModuleNotFoundError: No module named 'qiskit.providers.aer'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/137",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_137.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/143",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_143.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/2",
+        "cls": "attribute_error",
+        "evidence": {
+          "attribute": "equiv"
+        },
+        "stderr_tail": "ost recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_2.py\", line 26, in <module>\n    check(create_bell_statevector)\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_2.py\", line 24, in check\n    assert result.equiv(solution)\n           ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'equiv'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/15",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_15.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeBelemV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/16",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_16.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeAthensV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/18",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_18.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeSydneyV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/19",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_19.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeTorontoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/20",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_20.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakePerth\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/21",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_21.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeOslo\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/22",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_22.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeAuckland\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/76",
+        "cls": "attribute_error",
+        "evidence": {
+          "attribute": "controlled"
+        },
+        "stderr_tail": "    ret = self.run(passmanager_ir)\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_76.py\", line 19, in run\n    if isinstance(node.op, ZGate) and not node.op.controlled:\n                                          ^^^^^^^^^^^^^^^^^^\nAttributeError: '_SingletonZGate' object has no attribute 'controlled'. Did you mean: 'control'?\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/78",
+        "cls": "name_error",
+        "evidence": {
+          "name": "np"
+        },
+        "stderr_tail": "le \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_78.py\", line 29, in check\n    response = candidate(num_qubits)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_78.py\", line 21, in qft_no_swaps\n    circuit.cp(np.pi / (2 ** (j - i)), j, i)\n               ^^\nNameError: name 'np' is not defined\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/92",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_92.py\", line 6\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/93",
+        "cls": "attribute_error",
+        "evidence": {
+          "attribute": "tableau"
+        },
+        "stderr_tail": "ifford_greedy(clifford)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.11.13/lib/python3.11/site-packages/qiskit/synthesis/clifford/clifford_decompose_greedy.py\", line 54, in synth_clifford_greedy\n    synth_clifford_greedy_inner(clifford.tableau.astype(bool)),\n                                ^^^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'tableau'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/103",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_103.py\", line 2, in <module>\n    import qiskit_ibm_runtime.fake_provider as fake_provider\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/104",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_104.py\", line 11\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/115",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_115.py\", line 27\n    target.add_instruction(gate, {(i, (i+1)%2)): InstructionProperties(duration=20, error=0.02)})\n                                              ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '{'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/126",
+        "cls": "attribute_error",
+        "evidence": {
+          "attribute": "multiply"
+        },
+        "stderr_tail": "\", line 29, in check\n    result = candidate()\n             ^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_126.py\", line 21, in calculate_phase_difference_fidelity\n    op2 = Operator(h_gate).multiply(np.exp(1j * np.pi / 2))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Operator' object has no attribute 'multiply'. Did you mean: '_multiply'?\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/130",
+        "cls": "attribute_error",
+        "evidence": {
+          "attribute": "inverse"
+        },
+        "stderr_tail": "re/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_130.py\", line 33, in check\n    qc_inv = candidate(n)\n             ^^^^^^^^^^^^\n  File \"/root/software/quantum-gpt2/tools/../grader/_qhe139_work/prog_qiskitHumanEval_130.py\", line 27, in inv_circuit\n    inv_qc = Operator(qc).inverse().data\n             ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Operator' object has no attribute 'inverse'\n"
+      }
+    ]
   },
   "overlap": {
     "verdict": "COMPLIANT_NO_PROBLEM_LEAKAGE",
     "hard_n": 10,
     "bands": {
-      "8": 13,
+      "8": 15,
       "10": 0,
       "13": 0
     },
     "hit_examples": {
       "8": [
-        "from qiskit import QuantumCircuit from qiskit primitives import",
-        "from qiskit import QuantumCircuit from qiskit primitives import",
-        "from qiskit import QuantumCircuit from qiskit primitives import",
-        "from qiskit import QuantumCircuit from qiskit primitives import",
-        "from qiskit import QuantumCircuit from qiskit transpiler passes"
+        "from qiskit import QuantumCircuit from qiskit circuit import",
+        "from qiskit import QuantumCircuit from qiskit circuit import",
+        "from qiskit import QuantumCircuit from qiskit circuit import",
+        "from qiskit import QuantumCircuit from qiskit transpiler passes",
+        "from qiskit import QuantumCircuit from qiskit primitives import"
       ],
       "10": [],
       "13": []
@@ -71,11 +289,11 @@
   },
   "self_dedup": {
     "duplicates": [],
-    "unique_rows": 40
+    "unique_rows": 52
   },
   "dataset": {
     "path": "train/out/knowledge_dataset_base_qwen25_14b.jsonl",
-    "n_rows": 40,
-    "sha256": "c6e397c55396ea62edd628a224cb90b1383991813e9d9b5207ad3e416f9d28dd"
+    "n_rows": 52,
+    "sha256": "510359bc865bdf060753acc0686ccf71e03cfa851753aa0267bc9e203cf9ce10"
   }
 }

@@ -40,23 +40,36 @@ class EmitConfig:
 
 
 def _targeted(facts: list[Fact], failures) -> list[Fact]:
-    """Select facts implicated by this round's failures.
+    """Select facts implicated by this round's failures, by symbol evidence.
 
-    A fact is targeted if any failure's evidence references its symbol, its
-    class matches and the symbol appears in the stderr, or (fallback) the class
-    matches and the KB has few enough facts that we widen. Kept deliberately
-    simple and auditable.
+    A fact is targeted iff its `symbol` literally occurs in at least one
+    knowledge failure's stderr. This is the *discriminating* rule: two adapters
+    that fail on different symbols get different fact sets even when they share
+    failure classes (which they nearly always do). Correctness still depends on
+    the failure's class matching the fact (a symbol may appear in an unrelated
+    traceback frame), so we also require the class to be a knowledge class --
+    the classifier already guarantees that for every fact's `cls`.
+
+    We deliberately do NOT fall back to "emit every fact of a class that had
+    any failure": at 17+ facts per fat class that floods the KB back into every
+    round and erases the per-adapter signal. Failures whose symbol is not in
+    the KB are instead *reported* (see `uncovered` in emit stats) so the human
+    knows exactly which symbols to add next round -- the honest growth path.
     """
-    fail_classes = {f.cls for f in failures if f.is_knowledge}
-    fail_blob = " ".join(f.stderr_tail for f in failures)
-    selected = []
+    by_symbol: dict[str, list[Fact]] = {}
     for fact in facts:
-        sym = fact.symbol
-        if sym and sym in fail_blob:
-            selected.append((fact, "symbol_in_stderr"))
-        elif fact.cls in fail_classes:
-            selected.append((fact, "class_match"))
-    return selected
+        if fact.symbol:
+            by_symbol.setdefault(fact.symbol, []).append(fact)
+
+    chosen: dict[str, tuple[Fact, str]] = {}
+    for f in failures:
+        if not f.is_knowledge:
+            continue
+        for sym, flist in by_symbol.items():
+            if sym and sym in f.stderr_tail:
+                for fact in flist:
+                    chosen[fact.id] = (fact, "symbol_in_stderr")
+    return list(chosen.values())
 
 
 def _row(rid: str, user: str, answer: str) -> dict:
@@ -79,8 +92,19 @@ def emit(facts: list[Fact], failures, cfg: EmitConfig = EmitConfig()) -> tuple[l
     else:
         chosen = _targeted(facts, failures)
 
+    # Surface knowledge failures whose symbol is not pinned by any KB fact so
+    # the operator knows which symbols to add next round (the growth path).
+    uncovered = []
+    if not cfg.include_all_facts:
+        symbols = [f.symbol for f in facts if f.symbol]
+        for fl in failures:
+            if fl.is_knowledge and not any(s in fl.stderr_tail for s in symbols):
+                uncovered.append({"task_id": fl.task_id, "cls": fl.cls,
+                                  "evidence": fl.evidence, "stderr_tail": fl.stderr_tail})
+
     rows: list[dict] = []
-    stats = {"targeted_facts": len(chosen), "by_reason": {}, "rows_by_family": {}}
+    stats = {"targeted_facts": len(chosen), "by_reason": {}, "rows_by_family": {},
+             "uncovered_failures": len(uncovered), "uncovered": uncovered[:50]}
     for fact, reason in chosen:
         stats["by_reason"][reason] = stats["by_reason"].get(reason, 0) + 1
         made = 0

@@ -42,7 +42,7 @@ SFT launchers consume it unchanged.
 |---|---|---|
 | `classify` | eval envelope(s) -> failure records + histogram | deterministic, LLM-free; knowledge vs. non-knowledge class |
 | `attest` | KB facts -> verified facts | every answer executed through a Runner; unverified dropped (fail-closed) |
-| `emit` | verified facts + failures -> SFT rows | evidence-targeted: only facts implicated by this round's failures |
+| `emit` | verified facts + failures -> SFT rows | evidence-targeted: only facts whose `symbol` occurs in this round's failure stderr (see below) |
 | `overlap` | SFT rows -> IBM n-gram verdict | fail-closed: any >=10-gram overlap with frozen IBM bench = NON_COMPLIANT |
 | `run` | all of the above + receipt | one receipt with input sha256, histogram, KB sha256, drops, row counts, overlap verdict |
 
@@ -51,6 +51,22 @@ SFT launchers consume it unchanged.
   `kwarg_error`, `attribute_error`, `name_error`, `type_error`,
   `syntax_error`, `truncation`
 - **non-knowledge (reported only):** `assertion_semantic`, `timeout`, `other`
+
+### What `emit` selects (per-adapter signal)
+A fact is emitted **iff its `symbol` literally occurs in some knowledge
+failure's `stderr_tail`**. Selection is deliberately *symbol*-driven, not
+*class*-driven: two adapters almost always share the same failure classes, so a
+class-based rule (or a "class had any failure -> emit the whole class"
+fallback) floods the dataset back to the full KB and produces a round that is
+identical for every adapter. Symbol evidence makes each round reflect *what
+this adapter specifically gets wrong*, which is the point of re-running per
+adapter.
+
+Knowledge failures whose symbol is **not** in the KB are not dropped silently:
+they are listed under `emit.uncovered` in the receipt (`uncovered_failures`
+count + up to 50 samples with `task_id`, `cls`, `evidence`, `stderr_tail`).
+That list is the operator's to-do for growing the KB next round — the honest
+path is to add a fact, not to widen selection.
 
 ## Environment-flexible answer verification (Runner)
 

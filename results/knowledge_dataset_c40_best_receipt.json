@@ -1,0 +1,272 @@
+{
+  "adapter_id": "c40_best",
+  "inputs": [
+    {
+      "path": "results/eval_c40_best_hard_qhe_envelopes.json",
+      "sha256": "75ed437109e94f4bc36cedac60bf2e6f01fb8fddec378166021b0a8c02707e5d"
+    }
+  ],
+  "kb": {
+    "path": "/Users/daxu/software/quantum-gpt2/train/knowledge_harness/kb_qiskit_1x_to_2x.jsonl",
+    "sha256": "39793b8495633d290f6d0467f88b366615992b0c1b052ba64e2a10e09c1c3499"
+  },
+  "runner": "local",
+  "failures": {
+    "n": 203,
+    "histogram": {
+      "removed_api_call": 51,
+      "removed_api_import": 48,
+      "assertion_semantic": 37,
+      "other": 29,
+      "attribute_error": 12,
+      "syntax_error": 12,
+      "kwarg_error": 7,
+      "type_error": 3,
+      "truncation": 2,
+      "name_error": 2
+    },
+    "knowledge_failures": 137
+  },
+  "attest": {
+    "n_facts": 33,
+    "n_verified": 33,
+    "n_dropped": 0,
+    "drops": []
+  },
+  "emit": {
+    "targeted_facts": 28,
+    "by_reason": {
+      "symbol_in_stderr": 28
+    },
+    "rows_by_family": {
+      "rewrite": 28,
+      "qa": 28
+    },
+    "uncovered_failures": 28,
+    "uncovered": [
+      {
+        "task_id": "qiskitHumanEval/19",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_19.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/27",
+        "cls": "type_error",
+        "evidence": {},
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_27.py\", line 20, in <module>\n    print(apply_op_back())\n          ^^^^^^^^^^^^^^^\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_27.py\", line 16, in apply_op_back\n    dag.apply_operation_back(HGate(), [0], [])\nTypeError: 'int' object is not an instance of 'Qubit'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/30",
+        "cls": "truncation",
+        "evidence": {},
+        "stderr_tail": "                                                                                                                                                                                                                                                                                                                                               ^\nSyntaxError: unterminated string literal (detected at line 10)\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/33",
+        "cls": "attribute_error",
+        "evidence": {
+          "attribute": "random"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_33.py\", line 31, in <module>\n    print(run_multiple_sampler())\n          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_33.py\", line 10, in run_multiple_sampler\n    circuit1.random.seed(0)\n    ^^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'random'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/34",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_34.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/36",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_36.py\", line 14\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/47",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_47.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/72",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_72.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/78",
+        "cls": "name_error",
+        "evidence": {
+          "name": "np"
+        },
+        "stderr_tail": " last):\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_78.py\", line 20, in <module>\n    check(qft_no_swaps)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_78.py\", line 17, in check\n    response = candidate(num_qubits)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_78.py\", line 8, in qft_no_swaps\n    qc.cp(np.pi/2**(j-i), j, i)\n          ^^\nNameError: name 'np' is not defined\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/80",
+        "cls": "truncation",
+        "evidence": {},
+        "stderr_tail": "                                                                                                                                                                                                                                                                                                                                                ^\nSyntaxError: unterminated string literal (detected at line 5)\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/81",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_81.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/103",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_103.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeBackendV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/104",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_104.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/113",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_113.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/130",
+        "cls": "type_error",
+        "evidence": {},
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_130.py\", line 44, in <module>\n    check(inv_circuit)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_130.py\", line 30, in check\n    qc_inv = candidate(n)\n             ^^^^^^^^^^^^\nTypeError: 'QuantumCircuit' object is not callable\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/132",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_132.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/135",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit.providers.aer"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_135.py\", line 1, in <module>\n    from qiskit.providers.aer.noise import NoiseModel, ReadoutError\nModuleNotFoundError: No module named 'qiskit.providers.aer'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/137",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_137.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/147",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_147.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/15",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_15.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeBelemV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/16",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_16.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeAthensV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/18",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_18.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeSydneyV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/19",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_19.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeTorontoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/20",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_20.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakePerth\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/21",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_21.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeOslo\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/22",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_22.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeAuckland\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/103",
+        "cls": "removed_api_call",
+        "evidence": {
+          "missing_module": "qiskit_ibm_runtime"
+        },
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_103.py\", line 2, in <module>\n    import qiskit_ibm_runtime.fake_provider as fake_provider\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+      },
+      {
+        "task_id": "qiskitHumanEval/104",
+        "cls": "syntax_error",
+        "evidence": {},
+        "stderr_tail": "  File \"/tmp/qw_qhe/prog_qiskitHumanEval_104.py\", line 11\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      }
+    ]
+  },
+  "overlap": {
+    "verdict": "COMPLIANT_NO_PROBLEM_LEAKAGE",
+    "hard_n": 10,
+    "bands": {
+      "8": 16,
+      "10": 0,
+      "13": 0
+    },
+    "hit_examples": {
+      "8": [
+        "from qiskit import QuantumCircuit from qiskit primitives import",
+        "from qiskit import QuantumCircuit from qiskit circuit import",
+        "from qiskit import QuantumCircuit from qiskit circuit import",
+        "from qiskit import QuantumCircuit from qiskit circuit import",
+        "from qiskit import QuantumCircuit from qiskit transpiler passes"
+      ],
+      "10": [],
+      "13": []
+    },
+    "offending_rows": [],
+    "ibm_fields_checked": 834
+  },
+  "self_dedup": {
+    "duplicates": [],
+    "unique_rows": 56
+  },
+  "dataset": {
+    "path": "train/out/knowledge_dataset_c40_best.jsonl",
+    "n_rows": 56,
+    "sha256": "6693c44d3ea44c1e4f3cddd73b715008744240e21ec1a47e39defb28182accab"
+  }
+}

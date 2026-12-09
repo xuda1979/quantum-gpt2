@@ -54,13 +54,23 @@ for p in (REPO, HERE, os.path.join(REPO, "tools")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-# grade interpreter must be the qiskit-enabled venv, not the torch/NPU venv.
-os.environ.setdefault("QHE139_GRADE_PYTHON",
-                      "/root/work/qhe139_grade_venv2/bin/python")
-os.environ.pop("QHE139_GRADE_PYTHONPATH", None)
-os.environ.pop("PYTHONPATH", None)
+GRADE_PY_DEFAULT = "/root/work/qhe139_grade_venv2/bin/python"
 
 DEFAULT_MODEL = "/root/work/filestorage/Qwen2.5-14B"
+
+
+def _configure_grade_env():
+    """Point grading at the qiskit-enabled venv, not the torch/NPU venv.
+
+    Called from ``main()`` (runtime), NOT at module import: importing this
+    module — which the test-suite does — must never mutate the caller's
+    process-wide environment, or it leaks a bogus QHE139_GRADE_PYTHON into
+    every later qhe139 grade in the same interpreter (the cross-test bug where
+    canonical solutions mysteriously grade 0/139).
+    """
+    os.environ.setdefault("QHE139_GRADE_PYTHON", GRADE_PY_DEFAULT)
+    os.environ.pop("QHE139_GRADE_PYTHONPATH", None)
+    os.environ.pop("PYTHONPATH", None)
 EPS_REWARD = 1e-6
 
 
@@ -387,6 +397,7 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true",
                     help="preflight: reward probe + one cached supplement + stack")
     a = ap.parse_args(argv)
+    _configure_grade_env()  # runtime, not import-time (see docstring)
     os.makedirs(a.output_dir, exist_ok=True)
 
     if a.dry_run:

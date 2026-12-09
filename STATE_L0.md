@@ -340,3 +340,8 @@
 - **部署状态**：三文件 sha256 本地==ASI4 一致（common 227f84d4… / sft c9a5d841… / sapo ec5d7dec…），远端 py_compile 通过；ASI4 环境重启后 grade venv symlink 修复仍有效（§264）。
 - **协议状态**：§5④ 四要素（有限 loss/grad、奖励区分、Adapter 更新、检查点恢复连续）全部双 harness 实测验收完毕。正式训练放行门槛未变；下一步仍为 §264「正式训练放行后启动正式轮」。
 - **【复核补记 2026-12-09】** HEAD（commit 5d6a834 + fcd9e73）已同步至 ASI4（pod 副本 sha256 与本地一致：c9a5d841/ec5d7dec/227f84d4，POD_COMPILE_OK），双 dry-run 复验 ok:true（logs/sft_headsync_dryrun.log、logs/sapo_headsync_dryrun.log）。**resume 路径已在 pod 实跑验证**（§5④ 恢复判据）：SFT 从 checkpoint-2 恢复 → checkpoint-3、global_step 3/3 连续（logs/sft_harness_resume.log ok:true，grad_max 1.09）；SAPO 同样恢复至 checkpoint-3、params_changed:true（logs/sapo_harness_resume.log ok:true，grad_max 0.127，finite）。质量观察（非 harness 缺陷）：SAPO resume 第 3 步组内 reward_std=0.0（4 个 rollout 全部 0.1 不可跑 → 该步零 advantage）；正式训练轮需关注采样多样性/温度（smoke 首步 hist={0.1:3,0.6:1} 有方差）。
+
+## 【L0 结晶摘要 · §264c harness 部署与 HEAD 重新对齐（review 补记，2026-12-09，ASI4）】
+- **变更**：`train/harness_common.py` 的 `check_torch_npu` 加固（ASCEND_TOOLKIT_HOME 已设但 torch_npu 不可导入时抛 HarnessError 而非崩溃，服务非 NPU 解释器跑 --dry-run 探针），随 commit `cae7d8c` 入库。
+- **重新对齐**：该文件经 MCP write_file 无损重传 ASI4，远端 sha256=791c952d… 与本地 HEAD 一致；harness_sft.py (c9a5d841…) / harness_sapo.py (ec5d7dec…) 无变化。**§264b 中记录的 common=227f84d4… 为加固前版本，以本条为准。**
+- **复验**：远端 py_compile 通过；`harness_sft.py --dry-run` 实跑 `HARNESS_RESULT ok:true rows:76`（加固后探针路径生效）。三文件本地==ASI4 全部一致，部署基线 = HEAD cae7d8c。

@@ -71,6 +71,27 @@ print(json.dumps({{"passed": ok,
 '''
 
 
+def _grade_interpreter():
+    """Interpreter that runs the grading subprocess.
+
+    Honors ``GRADE_PYTHON`` (optionally with ``GRADE_PYTHONPATH``) so a box
+    whose generation venv lacks a compliant qiskit can grade in a separate
+    qiskit-enabled venv without the ad-hoc subprocess monkeypatch the delivery
+    notes previously required. Defaults to ``sys.executable`` (unchanged
+    behavior). Returns ``(python, env_or_None)``.
+    """
+    py = os.environ.get("GRADE_PYTHON")
+    if not py:
+        return sys.executable, None
+    env = dict(os.environ)
+    pp = os.environ.get("GRADE_PYTHONPATH")
+    if pp is not None:
+        env["PYTHONPATH"] = pp
+    else:
+        env.pop("PYTHONPATH", None)
+    return py, env
+
+
 def run_candidate(source, problem, timeout=30):
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
         f.write(source)
@@ -80,15 +101,20 @@ def run_candidate(source, problem, timeout=30):
         with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as g:
             g.write(snippet)
             grader_path = g.name
+        py, child_env = _grade_interpreter()
         try:
             proc = subprocess.run(
-                [sys.executable, grader_path],
+                [py, grader_path],
                 capture_output=True, text=True, timeout=timeout,
-                cwd=REPO,
+                cwd=REPO, env=child_env,
             )
         except subprocess.TimeoutExpired:
             return {"passed": False, "reason": "timeout",
                     "detail": f"exceeded {timeout}s", "per_case": []}
+        except OSError as e:
+            # Fail closed if the grading interpreter is missing/not executable.
+            return {"passed": False, "reason": "grade interpreter error",
+                    "detail": f"GRADE_INTERPRETER_ERROR: {e}", "per_case": []}
         finally:
             os.unlink(grader_path)
         out = (proc.stdout or "").strip().splitlines()

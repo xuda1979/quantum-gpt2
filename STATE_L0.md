@@ -315,3 +315,10 @@
 - **质量核验**：16/16 行 assistant 目标无 1.x 残留 API（execute/Unroller/FakeProvider/qiskit.test/qiskit.tools/circuit.random 皆无）；schema 与既有 `synthetic_modern_corpus.jsonl` 完全一致（system+user+assistant / synthetic=True / reference_verified=True / source 含 NO IBM）。覆盖迁移类：execute→transpile+run、Sampler/Estimator V2、Unroller→transpile、ALAP schedule、fake backend/provider 迁移、Aer import、qasm2/qasm3 模块化、random_clifford/concurrence 迁移、Delay/IfElseOp/ForLoop、preset_passmanager kwarg、qiskit.test/tools 移除。
 - **合规与边界**：纯数据准备，**未启动任何训练**（§5：连续两轮无提升 v2 hard 22<24、split-SAPO 8/51=base → 新训练轮需操作者放行）。该语料是对 §261"定点旧API→2.x 重写语料"建议的落地产物，等放行后即可作为下一轮训练输入。
 - **下一步**：将本语料作为候选训练输入登记；训练放行后以低剂量 SFT 走通 loss/grad 有限 + 奖励区分 + Adapter 更新的 §4 ④门槛，再全量评测 hard/qhe 双风格。
+
+## 【L0 结晶摘要 · §263 迁移语料 §4 数据重叠核验通过（评测侧检查，2026-12-09，ASI4）】
+- **动作**：依 AGENT §4"训练前在评测侧检查数据重叠并向训练侧返回结论"，对 `migration_pair_corpus.jsonl`（16 行）与冻结 IBM-139 双风格题集（hard+qhe 各 139 行，`prompt`+`canonical_solution`）做归一化词 n-gram 重叠核验（脚本 `tools/check_corpus_ibm_overlap.py`）。
+- **核验结果（实跑观测）**：8-gram 重叠仅 **6 处，全部落在 1/16 行 `mig_sampler_v2` 的 assistant 目标**，命中文本均为通用 import 样板 `from qiskit import QuantumCircuit / from qiskit.primitives import StatevectorSampler`（与 IBM /24、/75 共现）；**≥10-gram 与 13–20-gram 重叠 = 0**。判定：**COMPLIANT_NO_PROBLEM_LEAKAGE**——唯一共享片段是标准 API import 语法，不含任何题目特有内容或解法逻辑。
+- **协议补充**：脚本在 8/10/13/25-gram 多档测量并按 band 分类命中 span；接续核验 n=10,13 双档均为 0。此前 `ibm_files` 解包 bug（dict 迭代返回 str key）已修正（`sorted({fn for fn,_ in ibm})`）。
+- **边界**：纯评测侧检查，未使用任何 IBM prompt/solution 文本参与训练；无新训练启动（§5 放行门槛未变）。
+- **产物**：`results/corpus_ibm_overlap_check.json`（NAS；多档重叠计数 + 判定 + 8-gram span 摘录）。脚本与 receipt 在 daemon 恢复后落盘复核。

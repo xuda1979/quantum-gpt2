@@ -142,6 +142,12 @@ def run_candidate(code: str, row: dict, style: str,
     except subprocess.TimeoutExpired:
         return {"passed": False, "returncode": None,
                 "stderr_tail": "EXEC_TIMEOUT", "dt_s": round(time.time() - t0, 2)}
+    except OSError as e:
+        # Fail closed if the grading interpreter is missing/not executable
+        # (e.g. a stale QHE139_GRADE_PYTHON): never let infra abort the run.
+        return {"passed": False, "returncode": None,
+                "stderr_tail": f"GRADE_INTERPRETER_ERROR: {e}",
+                "dt_s": round(time.time() - t0, 2)}
 
 
 def tempdir_for() -> str:

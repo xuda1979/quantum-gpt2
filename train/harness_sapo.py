@@ -194,9 +194,11 @@ def main(argv=None):
             raise H.HarnessError(
                 f"resume checkpoint has global_step={resume_gs}: nothing to "
                 f"resume from")
-        # continue for at least one step past the checkpoint
+        # continue for at least one step past the checkpoint; make sure a
+        # checkpoint lands at the new max_steps (HF saves only when
+        # global_step % save_steps == 0)
         a.steps = max(a.steps, resume_gs + 1)
-        a.save_steps = min(a.save_steps, a.steps)
+        a.save_steps = max(1, min(a.save_steps, a.steps - resume_gs))
 
     # ---- preflight ------------------------------------------------------- #
     H.log("preflight: base model + tokenizer")

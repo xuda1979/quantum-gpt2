@@ -1,0 +1,3400 @@
+{
+  "adapter": "c40 (lowdose v0-20261207-153928/checkpoint-40)",
+  "purpose": "next-round SAPO problem list (eval-driven)",
+  "inputs": [
+    {
+      "path": "/Users/daxu/software/quantum-gpt2/results/eval_c40_best_hard_qhe_envelopes.json",
+      "sha256": "75ed437109e94f4bc36cedac60bf2e6f01fb8fddec378166021b0a8c02707e5d",
+      "envelopes": 2
+    }
+  ],
+  "eval_summary": {
+    "n_problems": 118,
+    "styles": [
+      "hard_instruction",
+      "qhe_completion"
+    ],
+    "per_style": {
+      "hard_instruction": {
+        "total": 115,
+        "passed": 0,
+        "failed": 115
+      },
+      "qhe_completion": {
+        "total": 88,
+        "passed": 0,
+        "failed": 88
+      }
+    },
+    "driver_histogram": {
+      "removed_api_import": 44,
+      "assertion_semantic": 21,
+      "removed_api_call": 19,
+      "other": 12,
+      "attribute_error": 6,
+      "syntax_error": 6,
+      "kwarg_error": 4,
+      "type_error": 3,
+      "truncation": 2,
+      "name_error": 1
+    }
+  },
+  "restrict": {
+    "mode": "none",
+    "allowed_ids": null
+  },
+  "selection": {
+    "eligible_before_limit": 118,
+    "dropped_by_restrict": 0,
+    "limit": 0,
+    "selected": 118,
+    "dropped_by_limit": 0
+  },
+  "n_dataset_rows": 203,
+  "problems": [
+    {
+      "task_id": "qiskitHumanEval/1",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "eback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_1.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/10",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "kwarg_error"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": ", in create_operator\n    pm = generate_preset_pass_manager(level=1)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: generate_preset_pass_manager() got an unexpected keyword argument 'level'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/100",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "kwarg_error"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "_\n    pass_instance = type.__call__(cls, *args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: SolovayKitaev.__init__() got an unexpected keyword argument 'dense_subset'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/101",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": " call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_101.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeKyoto\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/102",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "p/qw_qhe/prog_qiskitHumanEval_102.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeKyoto, FakeKyiv, FakeAuckland\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/103",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_103.py\", line 2, in <module>\n    import qiskit_ibm_runtime.fake_provider as fake_provider\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/121",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "conditional_two_qubit_circuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_121.py\", line 27, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/124",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_124.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeCairoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/128",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "antum_circuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_128.py\", line 35, in check\n    from qiskit_ibm_runtime import Sampler, SamplerOptions\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/131",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_131.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeCairoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/132",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "st recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_132.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Batch, Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/135",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call",
+        "assertion_semantic"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "rog_qiskitHumanEval_135.py\", line 27, in check\n    assert qubit0_error[\"probabilities\"] == [[0.7, 0.3], [0.2, 0.8]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/14",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_14.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/149",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": ", in <module>\n    from qiskit import QuantumCircuit, Aer, transpile\nImportError: cannot import name 'Aer' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/15",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_15.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeBelemV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/150",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": " last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_150.py\", line 16, in <module>\n    from qiskit.circuit.control_flow import ForLoopOp\nModuleNotFoundError: No module named 'qiskit.circuit.control_flow'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/16",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_16.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeAthensV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/18",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_18.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeSydneyV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/19",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "ll last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_19.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeTorontoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/20",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "t call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_20.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakePerth\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/21",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "nt call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_21.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeOslo\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/22",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_22.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeAuckland\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/24",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": ", in <module>\n    from qiskit import QuantumCircuit, Aer, transpile\nImportError: cannot import name 'Aer' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/28",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_28.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/3",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "other"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "  raise MissingOptionalLibraryError(\nqiskit.exceptions.MissingOptionalLibraryError: \"The 'pylatexenc' library is required to use 'MatplotlibDrawer'. You can install it with 'pip install pylatexenc'.\"\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/31",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_31.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/32",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "ck (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_32.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Estimator\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/33",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "attribute_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "t call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_33.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler, SamplerOptions\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/34",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "ost recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_34.py\", line 2, in <module>\n    from qiskit_ibm_runtime import Batch, Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/35",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "ll last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_35.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Estimator, EstimatorOptions\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/37",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_37.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/40",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_40.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/42",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call",
+        "kwarg_error"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "^^\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_42.py\", line 10, in combine_op\n    XX = Pauli(label='XX')\n         ^^^^^^^^^^^^^^^^^\nTypeError: Pauli.__init__() got an unexpected keyword argument 'label'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/47",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_47.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/48",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_48.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/51",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "(quantum_teleportation_circuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_51.py\", line 48, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/52",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "n <module>\n    check(send_bits)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_52.py\", line 29, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/53",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_53.py\", line 2, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/54",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_54.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/55",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_55.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/56",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_56.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/63",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_63.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/64",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "le>\n    check(simons_algorithm)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_64.py\", line 34, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/66",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/67",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "assertion_semantic"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "al_67.py\", line 26, in <module>\n    check(chsh_circuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_67.py\", line 23, in check\n    assert result.depth() == 4\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/68",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_68.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/72",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "dule>\n    check(gate_if_clbits)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_72.py\", line 24, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/75",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "    from qiskit.primitives import Sampler\nImportError: cannot import name 'Sampler' from 'qiskit.primitives' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/primitives/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/76",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "attribute_error"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "de.op, ZGate) and not node.op.controlled:\n                                          ^^^^^^^^^^^^^^^^^^\nAttributeError: '_SingletonZGate' object has no attribute 'controlled'. Did you mean: 'control'?\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/77",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "uantumCircuit, QuantumRegister, ClassicalRegister, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/83",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "attribute_error"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "umanEval_83.py\", line 22, in calculate_bell_state_properties\n    statevector = qc.statevector()\n                  ^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'statevector'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/87",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "raceback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_87.py\", line 6, in <module>\n    from qiskit.extensions import Delay\nModuleNotFoundError: No module named 'qiskit.extensions'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/88",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "eck(create_conditional_circuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_88.py\", line 36, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/92",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "assertion_semantic"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "tabilizer_state_info)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_92.py\", line 26, in check\n    assert isinstance(probabilities_dict, dict)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/96",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "t call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_96.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeKyoto\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/112",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "kwarg_error",
+        "other"
+      ],
+      "driver": "kwarg_error",
+      "score": 155.0,
+      "stderr_tail": "\n    if any(isinstance(coeff, ParameterExpression) for (_, coeff) in obj):\n                                                      ^^^^^^^^^^\nValueError: not enough values to unpack (expected 2, got 1)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/115",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "name_error",
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 155.0,
+      "stderr_tail": "/qiskit/transpiler/target.py\", line 457, in add_instruction\n    raise AttributeError(f\"Instruction {instruction_name} is already in the target\")\nAttributeError: Instruction u is already in the target\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/117",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "kwarg_error",
+        "attribute_error"
+      ],
+      "driver": "kwarg_error",
+      "score": 155.0,
+      "stderr_tail": "-packages/qiskit/synthesis/two_qubit/two_qubit_decompose.py\", line 349, in __init__\n    self.gate_name = gate.name\n                     ^^^^^^^^^\nAttributeError: 'list' object has no attribute 'name'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/41",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "kwarg_error"
+      ],
+      "driver": "kwarg_error",
+      "score": 155.0,
+      "stderr_tail": "^^\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_41.py\", line 13, in compose_op\n    XZ = Pauli(label='XZ')\n         ^^^^^^^^^^^^^^^^^\nTypeError: Pauli.__init__() got an unexpected keyword argument 'label'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/65",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "kwarg_error",
+        "assertion_semantic"
+      ],
+      "driver": "kwarg_error",
+      "score": 155.0,
+      "stderr_tail": "heck(QFT)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_65.py\", line 31, in check\n    assert Operator(result).equiv(Operator(solution))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/71",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 155.0,
+      "stderr_tail": "_csx01_h1\n    circuit.cu1(0.7853981633974483, 0, 1)  # Apply Controlled-âX gate to qubits 0 and 1\n    ^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'cu1'. Did you mean: 'cu'?\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/8",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 155.0,
+      "stderr_tail": "line 14, in rx_gate\n    qc = qc.bind_parameters({theta: value})\n         ^^^^^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'bind_parameters'. Did you mean: 'num_parameters'?\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/25",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "type_error",
+        "other"
+      ],
+      "driver": "type_error",
+      "score": 140.0,
+      "stderr_tail": "te-packages/qiskit/quantum_info/states/statevector.py\", line 1035, in _evolve_instruction\n    raise QiskitError(\nqiskit.exceptions.QiskitError: 'Cannot apply instruction with classical bits: measure'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/104",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error"
+      ],
+      "driver": "syntax_error",
+      "score": 130.0,
+      "stderr_tail": "  File \"/tmp/qw_qhe/prog_qiskitHumanEval_104.py\", line 11\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/137",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "assertion_semantic"
+      ],
+      "driver": "syntax_error",
+      "score": 130.0,
+      "stderr_tail": "\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_137.py\", line 21, in check\n    assert len(can_list) == 10, \"Length of list is not 10\"\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: Length of list is not 10\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/108",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "line 30, in check\n    assert choi.dim == (2, 2), f'Expected dimensions to be (2, 2), but got {choi.dim}'\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: Expected dimensions to be (2, 2), but got (4, 4)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/109",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "rcuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_109.py\", line 35, in check\n    assert np.pi/2 - error <= theta <= np.pi/2 + error\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/111",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "check\n    assert candidate().num_parameters >= 2 , \"The circuit doesn't cover the bloch sphere.\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: The circuit doesn't cover the bloch sphere.\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/127",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "anEval_127.py\", line 22, in <module>\n    check(random_circuit_depth)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_127.py\", line 20, in check\n    assert result == qc\n           ^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/26",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "og_qiskitHumanEval_26.py\", line 28, in check\n    assert dict(result.count_ops()) == {'h': 1, 'cx': 1, 'measure':1}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/44",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": " assert Statevector.from_instruction(result).equiv(Statevector.from_instruction(tensored))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/46",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "heck(get_random_linear_function)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_46.py\", line 38, in check\n    raise AssertionError(\"n_qubits=0 must be rejected\")\nAssertionError: n_qubits=0 must be rejected\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/58",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": ")\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_58.py\", line 23, in check\n    assert dict(result.count_ops()) == {'ry': 2, 'cx': 1}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/60",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "k(create_cy_gate)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_60.py\", line 25, in check\n    assert Operator(result) == Operator(CYGate())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/79",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "9.py\", line 23, in <module>\n    check(count_instructions)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_79.py\", line 15, in check\n    assert candidate(qc) == 1\n           ^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/89",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "ate_controlled_hgate)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_89.py\", line 26, in check\n    assert Operator(qc).equiv(solution_circuit)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/91",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "k(convert_circuit_to_instruction)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_91.py\", line 26, in check\n    assert instruction.definition == circ\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/120",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "uit/instruction.py\", line 468, in broadcast_arguments\n    raise CircuitError(\nqiskit.circuit.exceptions.CircuitError: 'The amount of qubit arguments 4 does not match the instruction expectation (2).'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/138",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "m_info/states/measures.py\", line 159, in mutual_information\n    raise QiskitError(\"Input must be a bipartite quantum state.\")\nqiskit.exceptions.QiskitError: 'Input must be a bipartite quantum state.'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/141",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "ackages/qiskit/quantum_info/operators/symplectic/pauli.py\", line 203, in __init__\n    raise QiskitError(\"Invalid input data for Pauli.\")\nqiskit.exceptions.QiskitError: 'Invalid input data for Pauli.'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/144",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "nfo/states/measures.py\", line 216, in concurrence\n    raise QiskitError(\"Input density matrix must be a 2-qubit state.\")\nqiskit.exceptions.QiskitError: 'Input density matrix must be a 2-qubit state.'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/148",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": " (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_148.py\", line 4, in <module>\n    from qiskit_ibm_runtime import IBMBackend\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/49",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "te-packages/qiskit/quantum_info/states/statevector.py\", line 1035, in _evolve_instruction\n    raise QiskitError(\nqiskit.exceptions.QiskitError: 'Cannot apply instruction with classical bits: measure'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/62",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "te-packages/qiskit/quantum_info/states/statevector.py\", line 1035, in _evolve_instruction\n    raise QiskitError(\nqiskit.exceptions.QiskitError: 'Cannot apply instruction with classical bits: measure'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/94",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "braryError(\nqiskit.exceptions.MissingOptionalLibraryError: \"The 'qiskit_qasm3_import' library is required to use 'loading from OpenQASM 3'. You can install it with 'pip install qiskit_qasm3_import'.\"\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/107",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 100.0,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_107.py\", line 1, in <module>\n    from qiskit.opflow import ScalarOp\nModuleNotFoundError: No module named 'qiskit.opflow'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/11",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/140",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": " 1, in <module>\n    from qiskit import QuantumCircuit, Aer, execute\nImportError: cannot import name 'Aer' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/2",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/39",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/61",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/82",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "uantumCircuit, QuantumRegister, ClassicalRegister, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/93",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "om import random_clifford\nImportError: cannot import name 'random_clifford' from 'qiskit.circuit.random' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/circuit/random/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/110",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 95.0,
+      "stderr_tail": "ine 9, in equivalent_clifford_circuit\n    random_clifford = Clifford.random(len(circuit.qubits))\n                      ^^^^^^^^^^^^^^^\nAttributeError: type object 'Clifford' has no attribute 'random'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/45",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 95.0,
+      "stderr_tail": "d/prog_qiskitHumanEval_45.py\", line 10, in get_random_clifford\n    clifford = Clifford.random(n_qubits)\n               ^^^^^^^^^^^^^^^\nAttributeError: type object 'Clifford' has no attribute 'random'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/95",
+      "styles": [
+        "qhe_completion"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 95.0,
+      "stderr_tail": " node in dag.control_flow_op_nodes():\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'control_flow_op_nodes'. Did you mean: '_control_flow_scopes'?\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/130",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "type_error"
+      ],
+      "driver": "type_error",
+      "score": 80.0,
+      "stderr_tail": "ule>\n    check(inv_circuit)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_130.py\", line 30, in check\n    qc_inv = candidate(n)\n             ^^^^^^^^^^^^\nTypeError: 'QuantumCircuit' object is not callable\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/27",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "type_error"
+      ],
+      "driver": "type_error",
+      "score": 80.0,
+      "stderr_tail": "       ^^^^^^^^^^^^^^^\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_27.py\", line 16, in apply_op_back\n    dag.apply_operation_back(HGate(), [0], [])\nTypeError: 'int' object is not an instance of 'Qubit'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/78",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "name_error"
+      ],
+      "driver": "name_error",
+      "score": 80.0,
+      "stderr_tail": "qubits)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_78.py\", line 8, in qft_no_swaps\n    qc.cp(np.pi/2**(j-i), j, i)\n          ^^\nNameError: name 'np' is not defined\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/113",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "syntax_error"
+      ],
+      "driver": "syntax_error",
+      "score": 70.0,
+      "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_113.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/147",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "syntax_error"
+      ],
+      "driver": "syntax_error",
+      "score": 70.0,
+      "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_147.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/36",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "syntax_error"
+      ],
+      "driver": "syntax_error",
+      "score": 70.0,
+      "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_36.py\", line 14\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/81",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "syntax_error"
+      ],
+      "driver": "syntax_error",
+      "score": 70.0,
+      "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_81.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/114",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "create_and_modify_coupling_map)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_114.py\", line 19, in check\n    assert len(cmap.physical_qubits) == 8\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/125",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "e 32, in <module>\n    check(circ_to_gate)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_125.py\", line 18, in check\n    assert type(custom_gate) == Gate\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/136",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "tmp/qw_hard/prog_qiskitHumanEval_136.py\", line 24, in check\n    assert len(list_can) == 10,\" Length of the list is not 10\"\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError:  Length of the list is not 10\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/142",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "le>\n    check(purity_dataset)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_142.py\", line 22, in check\n    assert isinstance(item, DensityMatrix)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/145",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "_op.equiv(candidate_op), \"The circuit doesn't match the expected inverse QFT circuit\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: The circuit doesn't match the expected inverse QFT circuit\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/50",
+      "styles": [
+        "qhe_completion"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "\n    check(remove_gate_in_position)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_50.py\", line 24, in check\n    assert candidate(qc, 0)==expected_qc\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/59",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "e)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_59.py\", line 26, in check\n    assert dict(result.count_ops()) == {'h': 2, 'cx': 1}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/6",
+      "styles": [
+        "qhe_completion"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "le>\n    check(create_state_prep)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_6.py\", line 26, in check\n    assert candidate_sv.equiv(refrence_sv)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/99",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "t len(circ_can.parameters) == 0, \"Circuit consists of gates with unassigned parameters.\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Circuit consists of gates with unassigned parameters.\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/30",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "truncation"
+      ],
+      "driver": "truncation",
+      "score": 60.0,
+      "stderr_tail": "                                                                                                                                       ^\nSyntaxError: unterminated string literal (detected at line 10)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/80",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "truncation"
+      ],
+      "driver": "truncation",
+      "score": 60.0,
+      "stderr_tail": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 5)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/116",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 50.0,
+      "stderr_tail": "ort MatrixExponential\nImportError: cannot import name 'MatrixExponential' from 'qiskit.circuit.library' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/circuit/library/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/119",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 50.0,
+      "stderr_tail": "circuit/gate.py\", line 244, in broadcast_arguments\n    raise CircuitError(\nqiskit.circuit.exceptions.CircuitError: 'The amount of qubit(6)/clbit(0) arguments does not match the gate expectation (8).'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/139",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 50.0,
+      "stderr_tail": "pose, schmidt_decomposition\nImportError: cannot import name 'partial_transpose' from 'qiskit.quantum_info' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/quantum_info/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/85",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 50.0,
+      "stderr_tail": "ecent call last):\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_85.py\", line 2, in <module>\n    from qiskit.qasm import qasm2\nImportError: cannot import name 'qasm2' from 'qiskit.qasm' (unknown location)\n"
+    }
+  ],
+  "all_problems": [
+    {
+      "task_id": "qiskitHumanEval/1",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "eback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_1.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/10",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "kwarg_error"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": ", in create_operator\n    pm = generate_preset_pass_manager(level=1)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: generate_preset_pass_manager() got an unexpected keyword argument 'level'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/100",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "kwarg_error"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "_\n    pass_instance = type.__call__(cls, *args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: SolovayKitaev.__init__() got an unexpected keyword argument 'dense_subset'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/101",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": " call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_101.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeKyoto\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/102",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "p/qw_qhe/prog_qiskitHumanEval_102.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeKyoto, FakeKyiv, FakeAuckland\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/103",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_103.py\", line 2, in <module>\n    import qiskit_ibm_runtime.fake_provider as fake_provider\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/121",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "conditional_two_qubit_circuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_121.py\", line 27, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/124",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_124.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeCairoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/128",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "antum_circuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_128.py\", line 35, in check\n    from qiskit_ibm_runtime import Sampler, SamplerOptions\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/131",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_131.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeCairoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/132",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "st recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_132.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Batch, Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/135",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call",
+        "assertion_semantic"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "rog_qiskitHumanEval_135.py\", line 27, in check\n    assert qubit0_error[\"probabilities\"] == [[0.7, 0.3], [0.2, 0.8]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/14",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_14.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/149",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": ", in <module>\n    from qiskit import QuantumCircuit, Aer, transpile\nImportError: cannot import name 'Aer' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/15",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_15.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeBelemV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/150",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": " last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_150.py\", line 16, in <module>\n    from qiskit.circuit.control_flow import ForLoopOp\nModuleNotFoundError: No module named 'qiskit.circuit.control_flow'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/16",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_16.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeAthensV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/18",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_18.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeSydneyV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/19",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "ll last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_19.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeTorontoV2\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/20",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "t call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_20.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakePerth\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/21",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "nt call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_21.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeOslo\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/22",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "all last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_22.py\", line 2, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeAuckland\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/24",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": ", in <module>\n    from qiskit import QuantumCircuit, Aer, transpile\nImportError: cannot import name 'Aer' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/28",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_28.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/3",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "other"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "  raise MissingOptionalLibraryError(\nqiskit.exceptions.MissingOptionalLibraryError: \"The 'pylatexenc' library is required to use 'MatplotlibDrawer'. You can install it with 'pip install pylatexenc'.\"\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/31",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_31.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/32",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "ck (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_32.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Estimator\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/33",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "attribute_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "t call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_33.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler, SamplerOptions\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/34",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "ost recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_34.py\", line 2, in <module>\n    from qiskit_ibm_runtime import Batch, Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/35",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "ll last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_35.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Estimator, EstimatorOptions\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/37",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_37.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/40",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_40.py\", line 4, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/42",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call",
+        "kwarg_error"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "^^\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_42.py\", line 10, in combine_op\n    XX = Pauli(label='XX')\n         ^^^^^^^^^^^^^^^^^\nTypeError: Pauli.__init__() got an unexpected keyword argument 'label'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/47",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_47.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/48",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_48.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/51",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "(quantum_teleportation_circuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_51.py\", line 48, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/52",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "n <module>\n    check(send_bits)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_52.py\", line 29, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/53",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_53.py\", line 2, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/54",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_54.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/55",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_55.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/56",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_56.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/63",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_63.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/64",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "le>\n    check(simons_algorithm)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_64.py\", line 34, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/66",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/67",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "assertion_semantic"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "al_67.py\", line 26, in <module>\n    check(chsh_circuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_67.py\", line 23, in check\n    assert result.depth() == 4\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/68",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "back (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_68.py\", line 3, in <module>\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/72",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "dule>\n    check(gate_if_clbits)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_72.py\", line 24, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/75",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "    from qiskit.primitives import Sampler\nImportError: cannot import name 'Sampler' from 'qiskit.primitives' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/primitives/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/76",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "attribute_error"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "de.op, ZGate) and not node.op.controlled:\n                                          ^^^^^^^^^^^^^^^^^^\nAttributeError: '_SingletonZGate' object has no attribute 'controlled'. Did you mean: 'control'?\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/77",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "uantumCircuit, QuantumRegister, ClassicalRegister, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/83",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "attribute_error"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "umanEval_83.py\", line 22, in calculate_bell_state_properties\n    statevector = qc.statevector()\n                  ^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'statevector'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/87",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 160.0,
+      "stderr_tail": "raceback (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_87.py\", line 6, in <module>\n    from qiskit.extensions import Delay\nModuleNotFoundError: No module named 'qiskit.extensions'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/88",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "eck(create_conditional_circuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_88.py\", line 36, in check\n    from qiskit_ibm_runtime import Sampler\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/92",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "assertion_semantic"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "tabilizer_state_info)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_92.py\", line 26, in check\n    assert isinstance(probabilities_dict, dict)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/96",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "removed_api_import",
+        "removed_api_call"
+      ],
+      "driver": "removed_api_import",
+      "score": 160.0,
+      "stderr_tail": "t call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_96.py\", line 1, in <module>\n    from qiskit_ibm_runtime.fake_provider import FakeKyoto\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/112",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "kwarg_error",
+        "other"
+      ],
+      "driver": "kwarg_error",
+      "score": 155.0,
+      "stderr_tail": "\n    if any(isinstance(coeff, ParameterExpression) for (_, coeff) in obj):\n                                                      ^^^^^^^^^^\nValueError: not enough values to unpack (expected 2, got 1)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/115",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "name_error",
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 155.0,
+      "stderr_tail": "/qiskit/transpiler/target.py\", line 457, in add_instruction\n    raise AttributeError(f\"Instruction {instruction_name} is already in the target\")\nAttributeError: Instruction u is already in the target\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/117",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "kwarg_error",
+        "attribute_error"
+      ],
+      "driver": "kwarg_error",
+      "score": 155.0,
+      "stderr_tail": "-packages/qiskit/synthesis/two_qubit/two_qubit_decompose.py\", line 349, in __init__\n    self.gate_name = gate.name\n                     ^^^^^^^^^\nAttributeError: 'list' object has no attribute 'name'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/41",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "kwarg_error"
+      ],
+      "driver": "kwarg_error",
+      "score": 155.0,
+      "stderr_tail": "^^\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_41.py\", line 13, in compose_op\n    XZ = Pauli(label='XZ')\n         ^^^^^^^^^^^^^^^^^\nTypeError: Pauli.__init__() got an unexpected keyword argument 'label'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/65",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "kwarg_error",
+        "assertion_semantic"
+      ],
+      "driver": "kwarg_error",
+      "score": 155.0,
+      "stderr_tail": "heck(QFT)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_65.py\", line 31, in check\n    assert Operator(result).equiv(Operator(solution))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/71",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 155.0,
+      "stderr_tail": "_csx01_h1\n    circuit.cu1(0.7853981633974483, 0, 1)  # Apply Controlled-âX gate to qubits 0 and 1\n    ^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'cu1'. Did you mean: 'cu'?\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/8",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 155.0,
+      "stderr_tail": "line 14, in rx_gate\n    qc = qc.bind_parameters({theta: value})\n         ^^^^^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'bind_parameters'. Did you mean: 'num_parameters'?\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/25",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "type_error",
+        "other"
+      ],
+      "driver": "type_error",
+      "score": 140.0,
+      "stderr_tail": "te-packages/qiskit/quantum_info/states/statevector.py\", line 1035, in _evolve_instruction\n    raise QiskitError(\nqiskit.exceptions.QiskitError: 'Cannot apply instruction with classical bits: measure'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/104",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error"
+      ],
+      "driver": "syntax_error",
+      "score": 130.0,
+      "stderr_tail": "  File \"/tmp/qw_qhe/prog_qiskitHumanEval_104.py\", line 11\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/137",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "syntax_error",
+        "assertion_semantic"
+      ],
+      "driver": "syntax_error",
+      "score": 130.0,
+      "stderr_tail": "\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_137.py\", line 21, in check\n    assert len(can_list) == 10, \"Length of list is not 10\"\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: Length of list is not 10\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/108",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "line 30, in check\n    assert choi.dim == (2, 2), f'Expected dimensions to be (2, 2), but got {choi.dim}'\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: Expected dimensions to be (2, 2), but got (4, 4)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/109",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "rcuit)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_109.py\", line 35, in check\n    assert np.pi/2 - error <= theta <= np.pi/2 + error\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/111",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "check\n    assert candidate().num_parameters >= 2 , \"The circuit doesn't cover the bloch sphere.\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: The circuit doesn't cover the bloch sphere.\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/127",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "anEval_127.py\", line 22, in <module>\n    check(random_circuit_depth)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_127.py\", line 20, in check\n    assert result == qc\n           ^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/26",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "og_qiskitHumanEval_26.py\", line 28, in check\n    assert dict(result.count_ops()) == {'h': 1, 'cx': 1, 'measure':1}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/44",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": " assert Statevector.from_instruction(result).equiv(Statevector.from_instruction(tensored))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/46",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other",
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "heck(get_random_linear_function)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_46.py\", line 38, in check\n    raise AssertionError(\"n_qubits=0 must be rejected\")\nAssertionError: n_qubits=0 must be rejected\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/58",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": ")\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_58.py\", line 23, in check\n    assert dict(result.count_ops()) == {'ry': 2, 'cx': 1}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/60",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "k(create_cy_gate)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_60.py\", line 25, in check\n    assert Operator(result) == Operator(CYGate())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/79",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "9.py\", line 23, in <module>\n    check(count_instructions)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_79.py\", line 15, in check\n    assert candidate(qc) == 1\n           ^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/89",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "ate_controlled_hgate)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_89.py\", line 26, in check\n    assert Operator(qc).equiv(solution_circuit)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/91",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 125.0,
+      "stderr_tail": "k(convert_circuit_to_instruction)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_91.py\", line 26, in check\n    assert instruction.definition == circ\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/120",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "uit/instruction.py\", line 468, in broadcast_arguments\n    raise CircuitError(\nqiskit.circuit.exceptions.CircuitError: 'The amount of qubit arguments 4 does not match the instruction expectation (2).'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/138",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "m_info/states/measures.py\", line 159, in mutual_information\n    raise QiskitError(\"Input must be a bipartite quantum state.\")\nqiskit.exceptions.QiskitError: 'Input must be a bipartite quantum state.'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/141",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "ackages/qiskit/quantum_info/operators/symplectic/pauli.py\", line 203, in __init__\n    raise QiskitError(\"Invalid input data for Pauli.\")\nqiskit.exceptions.QiskitError: 'Invalid input data for Pauli.'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/144",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "nfo/states/measures.py\", line 216, in concurrence\n    raise QiskitError(\"Input density matrix must be a 2-qubit state.\")\nqiskit.exceptions.QiskitError: 'Input density matrix must be a 2-qubit state.'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/148",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": " (most recent call last):\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_148.py\", line 4, in <module>\n    from qiskit_ibm_runtime import IBMBackend\nModuleNotFoundError: No module named 'qiskit_ibm_runtime'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/49",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "te-packages/qiskit/quantum_info/states/statevector.py\", line 1035, in _evolve_instruction\n    raise QiskitError(\nqiskit.exceptions.QiskitError: 'Cannot apply instruction with classical bits: measure'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/62",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "te-packages/qiskit/quantum_info/states/statevector.py\", line 1035, in _evolve_instruction\n    raise QiskitError(\nqiskit.exceptions.QiskitError: 'Cannot apply instruction with classical bits: measure'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/94",
+      "styles": [
+        "hard_instruction",
+        "qhe_completion"
+      ],
+      "failed_styles": 2,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 110.0,
+      "stderr_tail": "braryError(\nqiskit.exceptions.MissingOptionalLibraryError: \"The 'qiskit_qasm3_import' library is required to use 'loading from OpenQASM 3'. You can install it with 'pip install qiskit_qasm3_import'.\"\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/107",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_call"
+      ],
+      "driver": "removed_api_call",
+      "score": 100.0,
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_107.py\", line 1, in <module>\n    from qiskit.opflow import ScalarOp\nModuleNotFoundError: No module named 'qiskit.opflow'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/11",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/140",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": " 1, in <module>\n    from qiskit import QuantumCircuit, Aer, execute\nImportError: cannot import name 'Aer' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/2",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/39",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/61",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "in <module>\n    from qiskit import QuantumCircuit, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/82",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "uantumCircuit, QuantumRegister, ClassicalRegister, execute, Aer\nImportError: cannot import name 'execute' from 'qiskit' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/93",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "removed_api_import"
+      ],
+      "driver": "removed_api_import",
+      "score": 100.0,
+      "stderr_tail": "om import random_clifford\nImportError: cannot import name 'random_clifford' from 'qiskit.circuit.random' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/circuit/random/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/110",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 95.0,
+      "stderr_tail": "ine 9, in equivalent_clifford_circuit\n    random_clifford = Clifford.random(len(circuit.qubits))\n                      ^^^^^^^^^^^^^^^\nAttributeError: type object 'Clifford' has no attribute 'random'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/45",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 95.0,
+      "stderr_tail": "d/prog_qiskitHumanEval_45.py\", line 10, in get_random_clifford\n    clifford = Clifford.random(n_qubits)\n               ^^^^^^^^^^^^^^^\nAttributeError: type object 'Clifford' has no attribute 'random'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/95",
+      "styles": [
+        "qhe_completion"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "attribute_error"
+      ],
+      "driver": "attribute_error",
+      "score": 95.0,
+      "stderr_tail": " node in dag.control_flow_op_nodes():\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'QuantumCircuit' object has no attribute 'control_flow_op_nodes'. Did you mean: '_control_flow_scopes'?\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/130",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "type_error"
+      ],
+      "driver": "type_error",
+      "score": 80.0,
+      "stderr_tail": "ule>\n    check(inv_circuit)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_130.py\", line 30, in check\n    qc_inv = candidate(n)\n             ^^^^^^^^^^^^\nTypeError: 'QuantumCircuit' object is not callable\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/27",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "type_error"
+      ],
+      "driver": "type_error",
+      "score": 80.0,
+      "stderr_tail": "       ^^^^^^^^^^^^^^^\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_27.py\", line 16, in apply_op_back\n    dag.apply_operation_back(HGate(), [0], [])\nTypeError: 'int' object is not an instance of 'Qubit'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/78",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "name_error"
+      ],
+      "driver": "name_error",
+      "score": 80.0,
+      "stderr_tail": "qubits)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_78.py\", line 8, in qft_no_swaps\n    qc.cp(np.pi/2**(j-i), j, i)\n          ^^\nNameError: name 'np' is not defined\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/113",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "syntax_error"
+      ],
+      "driver": "syntax_error",
+      "score": 70.0,
+      "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_113.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/147",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "syntax_error"
+      ],
+      "driver": "syntax_error",
+      "score": 70.0,
+      "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_147.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/36",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "syntax_error"
+      ],
+      "driver": "syntax_error",
+      "score": 70.0,
+      "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_36.py\", line 14\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/81",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "syntax_error"
+      ],
+      "driver": "syntax_error",
+      "score": 70.0,
+      "stderr_tail": "  File \"/tmp/qw_hard/prog_qiskitHumanEval_81.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/114",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "create_and_modify_coupling_map)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_114.py\", line 19, in check\n    assert len(cmap.physical_qubits) == 8\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/125",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "e 32, in <module>\n    check(circ_to_gate)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_125.py\", line 18, in check\n    assert type(custom_gate) == Gate\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/136",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "tmp/qw_hard/prog_qiskitHumanEval_136.py\", line 24, in check\n    assert len(list_can) == 10,\" Length of the list is not 10\"\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError:  Length of the list is not 10\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/142",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "le>\n    check(purity_dataset)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_142.py\", line 22, in check\n    assert isinstance(item, DensityMatrix)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/145",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "_op.equiv(candidate_op), \"The circuit doesn't match the expected inverse QFT circuit\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: The circuit doesn't match the expected inverse QFT circuit\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/50",
+      "styles": [
+        "qhe_completion"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "\n    check(remove_gate_in_position)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_50.py\", line 24, in check\n    assert candidate(qc, 0)==expected_qc\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/59",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "e)\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_59.py\", line 26, in check\n    assert dict(result.count_ops()) == {'h': 2, 'cx': 1}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/6",
+      "styles": [
+        "qhe_completion"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "le>\n    check(create_state_prep)\n  File \"/tmp/qw_qhe/prog_qiskitHumanEval_6.py\", line 26, in check\n    assert candidate_sv.equiv(refrence_sv)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/99",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "assertion_semantic"
+      ],
+      "driver": "assertion_semantic",
+      "score": 65.0,
+      "stderr_tail": "t len(circ_can.parameters) == 0, \"Circuit consists of gates with unassigned parameters.\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Circuit consists of gates with unassigned parameters.\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/30",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "truncation"
+      ],
+      "driver": "truncation",
+      "score": 60.0,
+      "stderr_tail": "                                                                                                                                       ^\nSyntaxError: unterminated string literal (detected at line 10)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/80",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "truncation"
+      ],
+      "driver": "truncation",
+      "score": 60.0,
+      "stderr_tail": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 5)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/116",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 50.0,
+      "stderr_tail": "ort MatrixExponential\nImportError: cannot import name 'MatrixExponential' from 'qiskit.circuit.library' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/circuit/library/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/119",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 50.0,
+      "stderr_tail": "circuit/gate.py\", line 244, in broadcast_arguments\n    raise CircuitError(\nqiskit.circuit.exceptions.CircuitError: 'The amount of qubit(6)/clbit(0) arguments does not match the gate expectation (8).'\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/139",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 50.0,
+      "stderr_tail": "pose, schmidt_decomposition\nImportError: cannot import name 'partial_transpose' from 'qiskit.quantum_info' (/root/work/venvs/ms-swift-npu/lib/python3.11/site-packages/qiskit/quantum_info/__init__.py)\n"
+    },
+    {
+      "task_id": "qiskitHumanEval/85",
+      "styles": [
+        "hard_instruction"
+      ],
+      "failed_styles": 1,
+      "classes": [
+        "other"
+      ],
+      "driver": "other",
+      "score": 50.0,
+      "stderr_tail": "ecent call last):\n  File \"/tmp/qw_hard/prog_qiskitHumanEval_85.py\", line 2, in <module>\n    from qiskit.qasm import qasm2\nImportError: cannot import name 'qasm2' from 'qiskit.qasm' (unknown location)\n"
+    }
+  ]
+}

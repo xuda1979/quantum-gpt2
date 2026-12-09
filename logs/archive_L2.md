@@ -80,3 +80,13 @@ cd "$QG" && PATH="$(dirname "$NODE_BIN"):$PATH" nohup bash "$QG/scripts/sapo_det
 - 产物 `train/out/migration_pair_corpus.jsonl`：16 verified rows / 15,248 B / sha256=48f69214…fcf0；DROPPED 1=`mig_partial_transpose`（2.x 已移除 partial_transpose，ImportError 真实）。
 - 核验：16/16 目标无 1.x 残留 API；schema 与 synthetic_modern_corpus.jsonl 一致；全 synthetic + reference_verified + NO IBM。
 - Receipt：`results/migration_pair_corpus_receipt.json`（NAS）。纯数据准备，**未启训**（§5 需放行）。
+
+## 2026-12-09 · eval-driven next-round SAPO problem-list harness (§3 L2)
+- 新增 `train/sapo_next_round_harness.py`：把一个 checkpoint 的**评测细节**转成下一轮 SAPO rollout 的**题目清单** + 即用 ms-swift 数据集（eval→train 的缺口，承接 §260/§261 关闭全部免费 SFT 杠杆后的“定点 SAPO”计划）。
+- 输入：任意评测结果形状（单 dict / list / `{envelopes:[]}` / jsonl），带每文件 sha256 provenance；复用 `knowledge_harness.classify._classify_one` 做失败分类。
+- 选题策略（确定性）：failed_styles 主导（双风格失败排最前）> 知识类优先级（removed_api/attr/kwarg > name/type > syntax > reasoning）> task_id 稳定 tiebreak。
+- 合规闸 `--restrict none|heldout|<path>`：heldout 仅保留冻结 held-out id（实测 42 留 / 76 丢，全部在 split 内）。
+- 产物 schema **与 `make_dataset_qhe139.build_line` 逐字节一致**（== 已验证的 `qhe139_sapo_*_train.jsonl`），无额外列；driver/priority 元数据只放 manifest。
+- 真实跑 c40（`results/eval_c40_best_hard_qhe_envelopes.json`）：118 题 / 203 行；产物 `results/sapo_round2_problems_c40.json`（sha256 6005f29c…88747）+ `train/out/sapo_round2_c40.jsonl`（sha256 131a5c78…f41a0）。
+- 独立核验全过：选中 id 全为真实冻结题；行 == build_line；reward prompt→task 映射 203/203；pairs 1:1；分数单调；重跑逐字节一致。测试 `tests/test_sapo_next_round_harness.py` 15 passed（含 all-pass/空 restrict/limit 边界）。
+- 未启训（§5 需操作者放行新的训练轮）；本产物仅数据准备。

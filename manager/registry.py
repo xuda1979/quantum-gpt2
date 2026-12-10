@@ -75,6 +75,8 @@ def _evals_argv(spec: dict) -> list:
         a += ["--ws-supplement"]
     if spec.get("out"):
         a += ["--out", spec["out"]]
+    if spec.get("no_resume"):
+        a += ["--no-resume"]
     a += ["--quiet"]
     return _py(*a)
 
@@ -113,7 +115,6 @@ def _sft_probe_argv(spec: dict) -> list:
 def _sapo_argv(spec: dict) -> list:
     a = [os.path.join("train", "harness_sapo.py"),
          "--output-dir", spec["output_dir"],
-         "--style", spec.get("style", "hard_instruction"),
          "--steps", str(spec.get("steps", 80)),
          "--num-generations", str(spec.get("num_generations", 4)),
          "--lr", str(spec.get("lr", 2e-5))]
@@ -177,6 +178,24 @@ def _ws_sapo_probe_argv(spec: dict) -> list:
                "--output-dir", "/tmp/mgr_ws_probe", "--dry-run")
 
 
+def _freeze_argv(spec: dict) -> list:
+    a = [os.path.join("train", "freeze_benchmarks.py"),
+         "--set", spec.get("set", "new50"),
+         "--mode", spec.get("mode", "freeze"),
+         "--want-rows", str(spec.get("want_rows", 0))]
+    if spec.get("source"):
+        a += ["--source", spec["source"]]
+    if spec.get("roots"):
+        a += ["--roots", ",".join(spec["roots"])]
+    return _py(*a)
+
+
+def _freeze_probe_argv(spec: dict) -> list:
+    # Cheap, side-effect free: --help proves imports + argparse without touching
+    # the env's dataset files or grading a single task.
+    return _py(os.path.join("train", "freeze_benchmarks.py"), "--help")
+
+
 HARNESSES: dict[str, Harness] = {
     h.name: h for h in [
         Harness(
@@ -225,6 +244,13 @@ HARNESSES: dict[str, Harness] = {
             build_argv=_knowledge_argv, probe_argv=_knowledge_probe_argv,
             est_min=(0.2, 5.0),
             writes=("train/out/knowledge_dataset_*.jsonl", "results/*_receipt.json")),
+        Harness(
+            name="freeze_benchmarks", group="data",
+            summary="Freeze missing eval sets (new50/old18): discover authoritative source, verify canonical all-pass, write MANIFEST + jsonl.",
+            resources=("cpu",), exclusive=False,
+            build_argv=_freeze_argv, probe_argv=_freeze_probe_argv,
+            est_min=(2.0, 25.0),
+            writes=("problems/<set>/MANIFEST.json", "results/freeze_*_receipt.json")),
     ]
 }
 

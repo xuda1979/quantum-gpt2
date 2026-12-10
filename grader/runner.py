@@ -71,25 +71,54 @@ print(json.dumps({{"passed": ok,
 '''
 
 
+# ASI4's grading venv — the same default train/harness_sapo.py pins. Used when
+# neither QHE139_GRADE_PYTHON nor GRADE_PYTHON is set and the current
+# interpreter lacks qiskit; without it a box whose default python lacks qiskit
+# grades every candidate "no output" (the exact SELFTEST failure seen on ASI4,
+# where /usr/local/python3.11.13 has no qiskit).
+GRADE_PY_DEFAULT = "/root/work/qhe139_grade_venv/bin/python"
+
+_qiskit_ok_cache: dict = {}
+
+
+def _has_qiskit(py: str) -> bool:
+    """True if ``py`` can import a compliant qiskit stack (cached per path)."""
+    if py not in _qiskit_ok_cache:
+        try:
+            r = subprocess.run([py, "-c", "import qiskit, qiskit_aer"],
+                               capture_output=True, timeout=90)
+            _qiskit_ok_cache[py] = r.returncode == 0
+        except Exception:
+            _qiskit_ok_cache[py] = False
+    return bool(_qiskit_ok_cache[py])
+
+
 def _grade_interpreter():
     """Interpreter that runs the grading subprocess.
 
-    Honors ``GRADE_PYTHON`` (optionally with ``GRADE_PYTHONPATH``) so a box
-    whose generation venv lacks a compliant qiskit can grade in a separate
-    qiskit-enabled venv without the ad-hoc subprocess monkeypatch the delivery
-    notes previously required. Defaults to ``sys.executable`` (unchanged
-    behavior). Returns ``(python, env_or_None)``.
+    Honors ``QHE139_GRADE_PYTHON`` (optionally with
+    ``QHE139_GRADE_PYTHONPATH``), then ``GRADE_PYTHON``/``GRADE_PYTHONPATH`` —
+    the same contract grader/qhe139_runner uses — so a box whose generation venv
+    lacks a compliant qiskit can grade in a separate qiskit-enabled venv without
+    the ad-hoc subprocess monkeypatch the delivery notes previously required.
+    When neither env var is set and the current interpreter has no qiskit, falls
+    back to the aligned venv if present. Returns ``(python, env_or_None)``.
     """
-    py = os.environ.get("GRADE_PYTHON")
-    if not py:
-        return sys.executable, None
+    py = os.environ.get("QHE139_GRADE_PYTHON") or os.environ.get("GRADE_PYTHON")
     env = dict(os.environ)
-    pp = os.environ.get("GRADE_PYTHONPATH")
-    if pp is not None:
-        env["PYTHONPATH"] = pp
-    else:
-        env.pop("PYTHONPATH", None)
-    return py, env
+    if py:
+        pp = os.environ.get("QHE139_GRADE_PYTHONPATH") or os.environ.get("GRADE_PYTHONPATH")
+        if pp is not None:
+            env["PYTHONPATH"] = pp
+        else:
+            env.pop("PYTHONPATH", None)
+        return py, env
+    if not _has_qiskit(sys.executable):
+        if os.path.isfile(GRADE_PY_DEFAULT):
+            py = GRADE_PY_DEFAULT
+            env.pop("PYTHONPATH", None)
+            return py, env
+    return sys.executable, None
 
 
 def run_candidate(source, problem, timeout=30):
@@ -135,7 +164,7 @@ if __name__ == "__main__":
     # deliberately broken one must fail. This is the grader's own unit test.
     import problems.dataset as D
     allok = True
-    print(f"{'problem':<22} {'ref':<6} {'broken':<7}")
+    print(f'{"problem":<22} {"ref":<6} {"broken":<7}')
     for p in D.PROBLEMS:
         ref_res = run_candidate(p["reference"], p)
         broken_res = run_candidate(p["template"], p)  # starter = incomplete

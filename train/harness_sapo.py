@@ -46,11 +46,12 @@ for p in (REPO, HERE, os.path.join(REPO, "tools"), "/root/work/ms-swift"):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-GRADE_PY_DEFAULT = "/root/work/qhe139_grade_venv/bin/python"
+GRADE_PY_DEFAULT = "/root/work/qhe139_ibm_py"  # §259 canonical aligned interpreter
 
 # Pin the grading interpreter BEFORE importing the reward, and strip a stale
-# PYTHONPATH so the child gets a clean qiskit env. setdefault so an explicit
-# override from the operator still wins.
+# PYTHONPATH so the child gets a clean qiskit env (the wrapper re-prepends the
+# venv site-packages itself). setdefault so an explicit override from the
+# operator still wins.
 os.environ.setdefault("QHE139_GRADE_PYTHON", GRADE_PY_DEFAULT)
 os.environ.pop("QHE139_GRADE_PYTHONPATH", None)
 os.environ.pop("PYTHONPATH", None)

@@ -93,12 +93,16 @@ def check_grader() -> Check:
     return Check("grader", ok, (out.strip().splitlines() or [""])[-1])
 
 
-def _stub_rate(style: str, kind: str) -> tuple[int, int]:
+def _stub_rate(style: str, kind: str, timeout: int = 1500) -> tuple[int, int]:
     import tempfile
     out = os.path.join(tempfile.mkdtemp(), "r.json")
+    # Reference stubs are ~10-11 min for a full 139-task grade on ASI4 (each
+    # task spawns a qiskit child). Default 600s _run timeout SIGKILLed the
+    # hard_instruction reference at 134/139 -> (-1,-1) and a false FAIL; give
+    # the full run a comfortably wider budget.
     rc, so, se = _run([sys.executable, "-m", "evals", "--benchmark", "qhe139",
                        "--style", style, "--stub", kind, "--quiet",
-                       "--out", out], timeout=600)
+                       "--out", out], timeout=timeout)
     try:
         d = json.load(open(out))
         return d["passed"], d["total"]
@@ -121,12 +125,21 @@ def check_pipeline_controls() -> list[Check]:
             ceiling = int(raw)
         except ValueError:
             ceiling = None
+    # The four stub pipelines are independent CPU-bound processes (~5-11 min
+    # each; ASI4 has 192 cores). Run them concurrently so the gate wall-time
+    # is ~the slowest stub, not their sum.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futs = {ex.submit(_stub_rate, style, kind): (style, kind)
+                for style in ("qhe_completion", "hard_instruction")
+                for kind in ("reference", "template")}
+        rows = {k: f.result(timeout=1800) for k, f in futs.items()}
     for style in ("qhe_completion", "hard_instruction"):
-        p, t = _stub_rate(style, "reference")
+        p, t = rows[(style, "reference")]
         ok = (p == t == 139) or (ceiling is not None and p == ceiling and t == 139)
         checks.append(Check(f"pipeline_ref[{style}]", ok,
                             f"{p}/{t}" + (f" (QG_REF_CEILING={ceiling})" if ceiling else "")))
-        p, t = _stub_rate(style, "template")
+        p, t = rows[(style, "template")]
         checks.append(Check(f"pipeline_tmpl[{style}]", 0 <= p <= 1,
                             f"{p}/{t} (<=1 degenerate)"))
     return checks
@@ -171,13 +184,29 @@ def check_wiring() -> list[Check]:
 
 
 def check_grade_env() -> Check:
-    py = os.environ.get("QHE139_GRADE_PYTHON")
-    if not py:
-        return Check("grade_env", True, "unset (defaults to sys.executable)")
-    code = "import qiskit,qiskit_aer;print('QOK',qiskit.__version__)"
-    rc, out, err = _run([py, "-c", code], timeout=120)
-    return Check("grade_env", rc == 0 and "QOK" in out,
-                 f"{py}: {out.strip() or err.strip()[-120:]}")
+    """Assert the RESOLVED grading interpreter can import qiskit.
+
+    The check mirrors exactly what a real eval would use: it runs the same
+    ``resolve_grade_python()`` chain (env var, else self-if-qiskit, else the
+    aligned venv) and then probes that interpreter. Treating env-unset as "OK"
+    used to mask the 0/139 all-fail: on ASI4 the default interpreter has no
+    qiskit, so every candidate graded FAIL until the resolver was added here.
+    Fail-closed is the honest verdict for a host that cannot grade.
+    """
+    code = ("import sys;sys.path.insert(0,'.')\n"
+            "from grader.qhe139_runner import resolve_grade_python\n"
+            "py=resolve_grade_python();print('RESOLVED',py)\n"
+            "import subprocess\n"
+            "r=subprocess.run([py,'-c',\n"
+            "  'import qiskit,qiskit_aer;print(\\\"QOK\\\",qiskit.__version__)'],\n"
+            "  capture_output=True,text=True,timeout=120)\n"
+            "print('PROBE',r.returncode,(r.stdout or r.stderr).strip()[-120:])\n"
+            "sys.exit(0 if (r.returncode==0 and 'QOK' in r.stdout) else 1)\n")
+    rc, out, err = _run([sys.executable, "-c", code])
+    ok = rc == 0
+    lines = (out.strip().splitlines() or err.strip().splitlines() or ["resolver failed"])
+    detail = "\n".join(lines[-2:])
+    return Check("grade_env", ok, detail[:300])
 
 
 def run_selfcheck(*, pipeline: bool = True) -> dict:

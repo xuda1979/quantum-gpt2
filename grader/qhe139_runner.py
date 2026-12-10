@@ -34,6 +34,65 @@ from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+# ASI4's aligned grading venv — the same default harness_sapo.py pins. Used when
+# neither QHE139_GRADE_PYTHON nor GRADE_PYTHON is set and the current
+# interpreter itself lacks qiskit; without it a box whose default python lacks
+# qiskit grades every candidate FAIL (the 0/139 stub failure seen on ASI4).
+GRADE_PY_DEFAULT = "/root/work/qhe139_ibm_py"  # §259 canonical aligned interpreter
+# §259 aligned grading env: when grading with the aligned venv and no explicit
+# QHE139_GRADE_PYTHONPATH is given, the child gets venv site-packages + the
+# compat shim so the frozen qiskit-2.6.1-era references reproduce (the shim
+# unifies the dual SamplerOptions class and restores the 1024 default shots;
+# without it /31 /40 and exact-count assertions FAIL -> 123/139, not the
+# 137/139 aarch64 ceiling that only /33 /132 miss).
+ALIGNED_SITE = "/root/work/qhe139_grade_venv/lib/python3.11/site-packages"
+ALIGNED_SHIM = "/root/work/qhe139_shim"
+
+_grade_py_resolved: str | None = None
+
+
+def resolve_grade_python() -> str:
+    """Pick the interpreter that actually grades a candidate.
+
+    Honors ``QHE139_GRADE_PYTHON`` then ``GRADE_PYTHON``; when neither is set and
+    the running interpreter can import qiskit, use it (unchanged behavior).
+    Otherwise fall back to the aligned venv (GRADE_PY_DEFAULT) if present — the
+    same contract harness_sapo.py pins via setdefault — so a generation venv
+    without qiskit still grades correctly. Cached per process: the qiskit
+    availability probe is one ~2s subprocess, and 139 task-grades share it.
+    """
+    global _grade_py_resolved
+    if _grade_py_resolved is not None:
+        return _grade_py_resolved
+    py = os.environ.get("QHE139_GRADE_PYTHON") or os.environ.get("GRADE_PYTHON")
+    if not py:
+        try:
+            ok = subprocess.run([sys.executable, "-c",
+                                 "import qiskit, qiskit_aer"],
+                                capture_output=True, timeout=90).returncode == 0
+        except Exception:
+            ok = False
+        py = sys.executable if ok or not os.path.isfile(GRADE_PY_DEFAULT) \
+            else GRADE_PY_DEFAULT
+    _grade_py_resolved = py
+    return py
+
+
+def aligned_child_env() -> dict:
+    """Env for a grading subprocess driven by the aligned interpreter.
+
+    Honors an explicit ``QHE139_GRADE_PYTHONPATH``/``GRADE_PYTHONPATH`` (the
+    §259 recipe hands site-packages + shim that way, and the operator may
+    override); when none is given, compose the venv site-packages + the compat
+    shim and enable the shim guard so the frozen qiskit-2.6.1-era references
+    grade at the 137/139 aarch64 ceiling instead of 123/139.
+    """
+    env = dict(os.environ)
+    pp = os.environ.get("QHE139_GRADE_PYTHONPATH") or os.environ.get("GRADE_PYTHONPATH")
+    env["PYTHONPATH"] = pp if pp is not None \
+        else os.pathsep.join([ALIGNED_SITE, ALIGNED_SHIM])
+    env["QHE139_COMPAT_SHIM"] = os.environ.get("QHE139_COMPAT_SHIM", "1")
+    return env
 BENCH_DIR = os.path.join(REPO, "problems", "qhe139")
 MANIFEST = os.path.join(BENCH_DIR, "MANIFEST.json")
 STYLE_FILES = {
@@ -117,16 +176,27 @@ def run_candidate(code: str, row: dict, style: str,
     # Optional decoupled grading interpreter: when the generation venv lacks
     # qiskit (e.g. an NPU torch venv), point QHE139_GRADE_PYTHON at a separate
     # qiskit-enabled interpreter and QHE139_GRADE_PYTHONPATH at its package dir.
-    # Defaults keep current behavior (grade with sys.executable, inherited env).
-    grade_py = os.environ.get("QHE139_GRADE_PYTHON") or sys.executable
+    # Defaults resolve to a qiskit-capable interpreter (self if present, else
+    # the aligned venv), so a box whose default python lacks qiskit still grades
+    # correctly.
+    grade_py = resolve_grade_python()
     child_env = None
-    if os.environ.get("QHE139_GRADE_PYTHON"):
+    if os.environ.get("QHE139_GRADE_PYTHON") or os.environ.get("GRADE_PYTHON"):
         child_env = dict(os.environ)
-        pp = os.environ.get("QHE139_GRADE_PYTHONPATH")
+        pp = os.environ.get("QHE139_GRADE_PYTHONPATH") or os.environ.get("GRADE_PYTHONPATH")
         if pp is not None:
             child_env["PYTHONPATH"] = pp
         else:
             child_env.pop("PYTHONPATH", None)
+    else:
+        # Fallback grading interpreter chosen by the resolver. When it is the
+        # §259 aligned venv, compose the venv's site-packages + the compat shim
+        # so the frozen qiskit-2.6.1-era references grade at the 137/139
+        # aarch64 ceiling instead of 123/139. When the resolver kept the
+        # invoking interpreter (it already has qiskit), leave its env untouched.
+        child_env = aligned_child_env() \
+            if os.path.realpath(grade_py) == os.path.realpath(GRADE_PY_DEFAULT) \
+            else None
     try:
         r = subprocess.run(
             [grade_py, prog], capture_output=True, text=True,

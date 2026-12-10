@@ -45,13 +45,17 @@ def build_round_plan(*, adapter: str, adapter_id: str, model: str,
     tag = adapter_id or "adapter"
     jobs: list[Job] = []
     eval_outs = {}
-    for style in styles:
+    # Distinct NPU per style: the two 14B evals run concurrently (ASI4 has 6
+    # NPUs; STATE_L0 §293 ran hard@npu:0 + qhe@npu:1 side by side). Real evals
+    # need explicit device pinning, else concurrent jobs would both grab npu:0.
+    style_devices = tuple(f"npu:{i}" for i in range(len(styles)))
+    for i, style in enumerate(styles):
         short = "hard" if style == "hard_instruction" else "qhe"
         out = os.path.join(results_dir, f"eval_{tag}_{short}.json")
         eval_outs[style] = out
         spec = {"style": style, "adapter": adapter, "model": model,
-                "out": out, "device": "npu:0", "max_new_tokens": 1024,
-                "temperature": 0.0}
+                "out": out, "device": style_devices[i], "max_new_tokens": 1024,
+                "temperature": 0.0, "no_resume": True}
         if dry:
             spec.update(stub=stub)
         h = get("eval_qhe139")
@@ -114,7 +118,11 @@ def build_round_plan(*, adapter: str, adapter_id: str, model: str,
     h_sft = get("train_sft")
     train_ready["argv_preview"] = h_sft.build_argv(train_ready["spec"])
     artifacts["train_ready"] = train_ready
-    return {"jobs": jobs, "artifacts": artifacts}
+    # Round capacity: the per-style evals each need their own NPU slot so they
+    # run concurrently (ASI4 has 6; STATE_L0 §293 ran hard@npu:0+qhe@npu:1). A
+    # single eval / non-round `manager run` still uses the global npu:1 default.
+    capacity = {"npu": max(len(styles), 1), "cpu": 8, "net": 4}
+    return {"jobs": jobs, "artifacts": artifacts, "capacity": capacity}
 
 
 def _eval_all_pass(artifacts: dict) -> bool:
@@ -145,7 +153,8 @@ def run_round(*, adapter: str, adapter_id: str, model: str,
     plan = build_round_plan(adapter=adapter, adapter_id=adapter_id,
                             model=model, do_knowledge=do_knowledge, dry=dry,
                             stub=stub)
-    results = run_plan(plan["jobs"], capacity=capacity)
+    cap = plan.get("capacity") if capacity is None else capacity
+    results = run_plan(plan["jobs"], capacity=cap)
     all_pass = _eval_all_pass(plan["artifacts"])
     # Success = every stage produced its artifact. rc alone is not the signal:
     # an eval that passes 138/139 exits rc=1 yet produced its envelope, and a

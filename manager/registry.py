@@ -127,6 +127,81 @@ def _sapo_argv(spec: dict) -> list:
     return _py(*a)
 
 
+def _build_sft_argv(spec: dict) -> list:
+    a = [os.path.join("train", "build_sft_dataset.py")]
+    for src in spec["sources"]:
+        a += ["--source", src]
+    a += ["--out", spec["out"]]
+    if spec.get("receipt"):
+        a += ["--receipt", spec["receipt"]]
+    a += ["--attest", spec.get("attest", "fail")]
+    a += ["--runner", spec.get("runner", "local")]
+    if spec.get("ibm_dir"):
+        a += ["--ibm-dir", spec["ibm_dir"]]
+    return _py(*a)
+
+
+def _build_sft_probe_argv(spec: dict) -> list:
+    # Side-effect-free: --help proves imports + argparse without reading a
+    # corpus or attesting a single answer.
+    return _py(os.path.join("train", "build_sft_dataset.py"), "--help")
+
+
+def _regrade_argv(spec: dict) -> list:
+    # tools/regrade_aligned.py takes the stored eval envelope and output path
+    # positionally; re-grades captured code_text under the aligned grader venv
+    # so TRUE verdicts are separated from infrastructure (STATE_L0 §259).
+    return _py(os.path.join("tools", "regrade_aligned.py"),
+               spec["eval"], spec["out"])
+
+
+def _regrade_probe_argv(spec: dict) -> list:
+    # regrade_aligned.py takes its two paths positionally (no argparse), so
+    # `--help` would IndexError. Prove it parses without running a regrade.
+    tool = os.path.join("tools", "regrade_aligned.py")
+    if os.path.isfile(os.path.join(REPO, tool)):
+        return _py("-m", "py_compile", tool)
+    return _py("-c", "print('regrade tool not in this checkout')")
+
+
+def _report_argv(spec: dict) -> list:
+    a = ["-m", "manager.report",
+         "--adapter-id", spec.get("adapter_id", "adapter"),
+         "--out", spec["out"]]
+    if spec.get("eval"):
+        a += ["--eval", *spec["eval"]]
+    if spec.get("next_round"):
+        a += ["--next-round", spec["next_round"]]
+    if spec.get("knowledge"):
+        a += ["--knowledge", spec["knowledge"]]
+    if spec.get("sft_dataset"):
+        a += ["--sft-dataset", spec["sft_dataset"]]
+    return _py(*a)
+
+
+def _report_probe_argv(spec: dict) -> list:
+    return _py("-m", "manager.report", "--help")
+
+
+def _ensure_sft_argv(spec: dict) -> list:
+    a = [os.path.join("tools", "ensure_sft_dataset.py")]
+    if spec.get("scan"):
+        a += ["--scan"]
+    elif spec.get("adapter_id"):
+        a += ["--adapter-id", spec["adapter_id"]]
+    if spec.get("check_only"):
+        a += ["--check-only"]
+    if spec.get("force"):
+        a += ["--force"]
+    return _py(*a)
+
+
+def _ensure_sft_probe_argv(spec: dict) -> list:
+    # Side-effect-free: --help proves imports + argparse without touching a
+    # dataset or rebuilding anything.
+    return _py(os.path.join("tools", "ensure_sft_dataset.py"), "--help")
+
+
 def _next_round_argv(spec: dict) -> list:
     a = ["-m", "train.sapo_next_round_harness",
          "--eval", *spec["eval"],
@@ -161,21 +236,60 @@ def _knowledge_probe_argv(spec: dict) -> list:
     return _py("-m", "train.knowledge_harness.harness", "--help")
 
 
-def _ws_sapo_argv(spec: dict) -> list:
-    a = [os.path.join("train", "sapo_websearch_harness.py"),
+def _sapo_rollout_argv(spec: dict) -> list:
+    """Rollout half: sample candidates from the current best adapter over the
+    SAPO problem list. NPU generation + optional network search; NOT exclusive,
+    so it can overlap a CPU data build."""
+    a = [os.path.join("train", "sapo_rollout_harness.py"),
          "--output-dir", spec["output_dir"],
          "--style", spec.get("style", "hard_instruction"),
-         "--steps", str(spec.get("steps", 40))]
-    if spec.get("warm"):
-        a += ["--warm", spec["warm"]]
+         "--adapter", spec["adapter"],
+         "--num-generations", str(spec.get("num_generations", 5)),
+         "--rounds", str(spec.get("rounds", 1))]
+    if spec.get("npu") not in (None, ""):
+        a += ["--npu", str(spec["npu"])]
+    if spec.get("problem_list"):
+        a += ["--problem-list", spec["problem_list"]]
+        a += ["--restrict", spec.get("restrict", "heldout")]
+    if spec.get("batch_problems"):
+        a += ["--batch-problems", str(spec["batch_problems"])]
+    if spec.get("no_supplement"):
+        a += ["--no-supplement"]
     if spec.get("dry_run"):
         a += ["--dry-run"]
     return _py(*a)
 
 
-def _ws_sapo_probe_argv(spec: dict) -> list:
-    return _py(os.path.join("train", "sapo_websearch_harness.py"),
-               "--output-dir", "/tmp/mgr_ws_probe", "--dry-run")
+def _sapo_rollout_probe_argv(spec: dict) -> list:
+    # Side-effect free: --help proves imports + argparse with no NPU/network.
+    return _py(os.path.join("train", "sapo_rollout_harness.py"), "--help")
+
+
+def _sapo_train_argv(spec: dict) -> list:
+    """Training half: score the batch + SAPO update. Exclusive NPU."""
+    roll = spec["rollout"]
+    a = [os.path.join("train", "sapo_train_harness.py"),
+         "--output-dir", spec["output_dir"],
+         "--warm", spec["warm"],
+         "--rollout", *(roll if isinstance(roll, (list, tuple)) else [roll]),
+         "--steps", str(spec.get("steps", 40)),
+         "--save-steps", str(spec.get("save_steps", 10)),
+         "--lr", str(spec.get("lr", 1e-5))]
+    if spec.get("style"):
+        a += ["--style", spec["style"]]
+    if spec.get("npu") not in (None, ""):
+        a += ["--npu", str(spec["npu"])]
+    if spec.get("batch_problems"):
+        a += ["--batch-problems", str(spec["batch_problems"])]
+    if spec.get("micro_batch"):
+        a += ["--micro-batch", str(spec["micro_batch"])]
+    if spec.get("dry_run"):
+        a += ["--dry-run"]
+    return _py(*a)
+
+
+def _sapo_train_probe_argv(spec: dict) -> list:
+    return _py(os.path.join("train", "sapo_train_harness.py"), "--help")
 
 
 def _freeze_argv(spec: dict) -> list:
@@ -225,11 +339,20 @@ HARNESSES: dict[str, Harness] = {
             build_argv=_sapo_argv, probe_argv=_sapo_argv,  # --dry-run given via spec
             est_min=(20.0, 90.0), writes=("sapo_harness_out/",)),
         Harness(
-            name="train_websearch_sapo", group="train",
-            summary="Parallel Websearch-RAG SAPO trainer (grounded rollouts).",
-            resources=("npu", "net"), exclusive=True, needs_grade_venv=True,
-            build_argv=_ws_sapo_argv, probe_argv=_ws_sapo_probe_argv,
-            est_min=(20.0, 90.0), writes=("sapo_ws_out/",)),
+            name="sapo_rollout", group="train",
+            summary="SAPO rollout: sample N candidates from the current best "
+                    "adapter over the problem list (grounded, inspectable batch).",
+            resources=("npu", "net"), exclusive=False, needs_grade_venv=True,
+            build_argv=_sapo_rollout_argv, probe_argv=_sapo_rollout_probe_argv,
+            est_min=(10.0, 60.0),
+            writes=("*/candidates.jsonl", "*/manifest.json")),
+        Harness(
+            name="sapo_train", group="train",
+            summary="SAPO training: score a rollout batch (frozen partial grader) "
+                    "+ group-advantage adapter update (exclusive NPU).",
+            resources=("npu",), exclusive=True, needs_grade_venv=True,
+            build_argv=_sapo_train_argv, probe_argv=_sapo_train_probe_argv,
+            est_min=(20.0, 90.0), writes=("sapo_train_out/",)),
         Harness(
             name="next_round", group="data",
             summary="Eval details -> prioritized next-round SAPO problem list + dataset.",
@@ -237,6 +360,36 @@ HARNESSES: dict[str, Harness] = {
             build_argv=_next_round_argv, probe_argv=_next_round_probe_argv,
             est_min=(0.1, 2.0),
             writes=("results/sapo_round*_problems*.json", "train/out/sapo_round*.jsonl")),
+        Harness(
+            name="build_sft_dataset", group="data",
+            summary="Assemble+validate multi-corpus SFT dataset: schema/leak guard, dedupe, attest, IBM 10-gram gate, receipt.",
+            resources=("cpu",), exclusive=False,
+            build_argv=_build_sft_argv, probe_argv=_build_sft_probe_argv,
+            est_min=(0.5, 15.0),
+            writes=("train/out/sft_dataset_*.jsonl", "results/sft_dataset_*_receipt.json")),
+        Harness(
+            name="ensure_sft_dataset", group="data",
+            summary="Maintainer: ensure every checkpoint with an eval report has a "
+                    "verified SFT dataset (verify rows+sha vs receipt, rebuild from "
+                    "receipt sources only when missing/stale/tampered).",
+            resources=("cpu",), exclusive=False,
+            build_argv=_ensure_sft_argv, probe_argv=_ensure_sft_probe_argv,
+            est_min=(0.1, 15.0),
+            writes=("train/out/sft_dataset_*.jsonl", "results/sft_dataset_*_receipt.json")),
+        Harness(
+            name="regrade", group="grade",
+            summary="Re-grade stored code_text under the aligned grader venv -> TRUE verdicts (zero NPU, §259).",
+            resources=("cpu",), exclusive=False,
+            build_argv=_regrade_argv, probe_argv=_regrade_probe_argv,
+            est_min=(0.5, 20.0),
+            writes=("results/regrade_*.json",)),
+        Harness(
+            name="report", group="report",
+            summary="Bundle TRUE eval + SAPO problem list + failure classes into a round report (JSON+MD).",
+            resources=("cpu",), exclusive=False,
+            build_argv=_report_argv, probe_argv=_report_probe_argv,
+            est_min=(0.1, 2.0),
+            writes=("results/round_report_*.json", "results/round_report_*.md")),
         Harness(
             name="knowledge", group="data",
             summary="Eval failures -> API-migration knowledge-SFT rows (classify/attest/emit).",

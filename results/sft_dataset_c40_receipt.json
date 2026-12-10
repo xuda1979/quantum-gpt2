@@ -1,0 +1,479 @@
+{
+  "dataset": {
+    "path": "/Users/daxu/software/quantum-gpt2/train/out/sft_dataset_c40.jsonl",
+    "n_rows": 134,
+    "sha256": "be98d1c46fd1ebfda63196f4dedb9408c13ce5bfb80c8dad94a447e7be4663ca"
+  },
+  "sources": [
+    {
+      "path": "/Users/daxu/software/quantum-gpt2/train/out/synthetic_modern_corpus.jsonl",
+      "sha256": "8e22b02825be1d0cacba6522f8f80ac6ff379b54591a397a1a523db0d8d8ed50",
+      "n_rows": 76,
+      "n_kept": 76
+    },
+    {
+      "path": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+      "sha256": "6693c44d3ea44c1e4f3cddd73b715008744240e21ec1a47e39defb28182accab",
+      "n_rows": 56,
+      "n_kept": 56
+    },
+    {
+      "path": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl",
+      "sha256": "510359bc865bdf060753acc0686ccf71e03cfa851753aa0267bc9e203cf9ce10",
+      "n_rows": 52,
+      "n_kept": 2
+    }
+  ],
+  "attest": {
+    "mode": "skip",
+    "runner": "local",
+    "n_dropped": 0,
+    "drops": []
+  },
+  "dedupe": {
+    "n_dropped": 50,
+    "drops": [
+      {
+        "id": "kh_rewrite_execute_to_transpile_run",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_execute_to_transpile_run",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_aer_import",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_aer_import",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_transpile_optimization_level",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_transpile_optimization_level",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_bind_parameters_to_assign",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_bind_parameters_to_assign",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_unroller",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_unroller",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_no_qiskit_test_tools",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_no_qiskit_test_tools",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_alap_schedule",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_alap_schedule",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_estimator_v2",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_estimator_v2",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_qiskit_extensions_removed",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_qiskit_extensions_removed",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_basic_aer",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_basic_aer",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_sampler_v2",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_sampler_v2",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_cu1_to_cp",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_cu1_to_cp",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_qft_positional",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_qft_positional",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_ifelse_controlflow",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_ifelse_controlflow",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_random_clifford",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_random_clifford",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_fake_backend",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_fake_backend",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_opflow_to_spsa",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_opflow_to_spsa",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_pauli_label_positional",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_pauli_label_positional",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_pauli_evolution_no_order",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_pauli_evolution_no_order",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_twoqubit_basis_decomposer_gate",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_twoqubit_basis_decomposer_gate",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_generic_backend_v2",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_generic_backend_v2",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_forloop_controlflow",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_forloop_controlflow",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_preset_kwarg",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_preset_kwarg",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_concurrence",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_concurrence",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_rewrite_control_flow_module",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      },
+      {
+        "id": "kh_qa_control_flow_module",
+        "reason": "duplicate_id",
+        "kept_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_c40_best.jsonl",
+        "dropped_source": "/Users/daxu/software/quantum-gpt2/train/out/knowledge_dataset_base_qwen25_14b.jsonl"
+      }
+    ]
+  },
+  "diversify": {
+    "n_changed": 28,
+    "actions": [
+      {
+        "id": "syn_basic_simulator",
+        "action": "rename:qc->qc_m"
+      },
+      {
+        "id": "syn_bell_counts",
+        "action": "rename:qc->qc_m"
+      },
+      {
+        "id": "syn_concise_bell",
+        "action": "rename:qc->qc_m"
+      },
+      {
+        "id": "syn_concise_gate_unitary",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_cp_gate",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_if_test",
+        "action": "rename:qc->qc_m"
+      },
+      {
+        "id": "syn_iqft_2",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_iqft_3",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_op_cx",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_op_cz",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_op_h",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_op_rx",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_op_x",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_qasm2_roundtrip",
+        "action": "rename:qc->qc_m"
+      },
+      {
+        "id": "syn_qft_2",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_qft_3",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_qft_4",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_qft_5",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_sampler",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_statevector_expect",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_swap",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_toffoli",
+        "action": "alias_imports"
+      },
+      {
+        "id": "syn_transpile_alap",
+        "action": "rename:qc->qc_m"
+      },
+      {
+        "id": "syn_transpile_basis_gates",
+        "action": "rename:qc->qc_m"
+      },
+      {
+        "id": "syn_transpile_opt0",
+        "action": "rename:qc->qc_m"
+      },
+      {
+        "id": "syn_transpile_opt1",
+        "action": "rename:qc->qc_m"
+      },
+      {
+        "id": "syn_transpile_opt2",
+        "action": "rename:qc->qc_m"
+      },
+      {
+        "id": "syn_transpile_opt3",
+        "action": "rename:qc->qc_m"
+      }
+    ]
+  },
+  "rejected": [],
+  "overlap": {
+    "verdict": "COMPLIANT_NO_PROBLEM_LEAKAGE",
+    "hard_n": 10,
+    "bands": {
+      "8": 30,
+      "10": 0,
+      "13": 0
+    },
+    "hit_examples": {
+      "8": [
+        "from qiskit import QuantumCircuit from qiskit circuit import",
+        "from qiskit import QuantumCircuit from qiskit primitives import",
+        "from qiskit import QuantumCircuit from qiskit circuit import",
+        "from qiskit circuit library import PauliEvolutionGate from qiskit",
+        "from qiskit import QuantumCircuit from qiskit circuit library"
+      ],
+      "10": [],
+      "13": []
+    },
+    "offending_rows": [],
+    "ibm_fields_checked": 834
+  },
+  "train_ready": true
+}

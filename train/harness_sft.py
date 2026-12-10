@@ -81,6 +81,11 @@ def build_args(a, dataset_path):
         "--dataset", dataset_path,
         "--split_dataset_ratio", "0",
     ]
+    if a.adapters:
+        # Warm-start from an existing LoRA (e.g. the best c40 adapter) so the
+        # generated SFT dataset trains ON TOP of the best checkpoint rather
+        # than from base. swift picks these LoRA weights over a fresh init.
+        args += ["--adapters", a.adapters]
     args += H.lora_flags()
     args += H.common_train_flags()
     args += [
@@ -109,6 +114,9 @@ def main(argv=None):
                     help="2-step run + full verification asserts")
     ap.add_argument("--dry-run", action="store_true",
                     help="preflight only, no training")
+    ap.add_argument("--adapters", default="",
+                    help="warm-start from an existing LoRA checkpoint dir (e.g. "
+                         "the best c40 adapter); trains the dataset on top of it")
     ap.add_argument("--resume", default="",
                     help="resume from a checkpoint-N dir written by this "
                          "harness (AGENT §5④: recover at least one step with "

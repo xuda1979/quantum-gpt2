@@ -219,6 +219,87 @@ def ensure(tag: str, *, check_only: bool = False, force: bool = False) -> dict:
     return r
 
 
+import re
+
+_TRUE_TABLE_ROW = re.compile(r"^\|\s*([A-Za-z][\w-]*)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|")
+
+
+def _styles_from_md(path: str) -> dict:
+    """Parse the '## TRUE evaluation' table from a round_report_*.md.
+
+    Rows look like:  | hard_instruction | 25 | 139 | 18.0% | 24 | 1 | 0 |
+    We scope to the TRUE-evaluation section and require cells 2 and 3 to be
+    integers, which excludes the SAPO problem table (its 2nd cell is a task_id).
+    """
+    styles = {}
+    section = None
+    for line in open(path, encoding="utf-8"):
+        s = line.rstrip("\n")
+        if s.startswith("## "):
+            section = s[3:].strip().lower()
+            continue
+        if not (section and section.startswith("true evaluation")):
+            continue
+        m = _TRUE_TABLE_ROW.match(s)
+        if m:
+            name, passed, total = m.group(1), int(m.group(2)), int(m.group(3))
+            styles[name] = {"passed": passed, "total": total}
+    return styles
+
+
+def _styles_from_report(path: str) -> tuple[dict, str | None]:
+    """Return (styles, adapter_path) from a round report, json or md."""
+    if path.endswith(".json"):
+        try:
+            rep = json.load(open(path))
+        except Exception:  # noqa: BLE001
+            return {}, None
+        styles = (rep.get("true_eval") or {}).get("styles") or {}
+        return styles, (rep.get("adapter") or {}).get("path")
+    return _styles_from_md(path), None
+
+
+def best_from_reports() -> dict | None:
+    """Return the checkpoint designated best by the evaluation *reports*.
+
+    The round report (round_report_<tag>.json or .md) is the canonical artifact
+    declaring a checkpoint's TRUE score across prompt styles. We rank by total
+    TRUE passes over the styles the report covers, preferring reports with full
+    dual-style coverage so a single-style number (e.g. qhe-only 52) cannot
+    masquerade as the overall best. This is "based on the evaluation report for
+    the so-far best checkpoint".
+    """
+    rd = os.path.join(REPO, "results")
+    names = os.listdir(rd) if os.path.isdir(rd) else []
+    # Prefer the .json variant when both exist, else fall back to .md.
+    by_tag: dict[str, str] = {}
+    for fn in names:
+        if not fn.startswith("round_report_"):
+            continue
+        if fn.endswith(".json"):
+            by_tag[fn[len("round_report_"):-len(".json")]] = os.path.join(rd, fn)
+        elif fn.endswith(".md"):
+            tag = fn[len("round_report_"):-len(".md")]
+            by_tag.setdefault(tag, os.path.join(rd, fn))
+    cands = []
+    for tag, path in by_tag.items():
+        styles, adapter = _styles_from_report(path)
+        if not styles:
+            continue
+        total = sum(int(s.get("passed") or 0) for s in styles.values())
+        qhe = int((styles.get("qhe_completion") or {}).get("passed") or 0)
+        cands.append({"tag": tag, "total": total, "n_styles": len(styles),
+                      "qhe": qhe,
+                      "styles": {k: v.get("passed") for k, v in styles.items()},
+                      "adapter": adapter, "report": os.path.basename(path)})
+    if not cands:
+        return None
+    cands.sort(key=lambda c: (c["total"], c["n_styles"], c["qhe"]), reverse=True)
+    best = cands[0]
+    best["ranked"] = cands
+    return best
+
+
 def discover_tags() -> list[str]:
     """Checkpoint ids that have an evaluation report or a dataset receipt."""
     tags = set()
@@ -241,18 +322,26 @@ def discover_tags() -> list[str]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--adapter-id", default="", help="checkpoint id (required unless --scan)")
+    ap.add_argument("--adapter-id", default="", help="checkpoint id (required unless --scan/--best)")
     ap.add_argument("--scan", action="store_true", help="ensure every discovered checkpoint")
+    ap.add_argument("--best", action="store_true",
+                    help="ensure only the best checkpoint named by the round reports")
     ap.add_argument("--check-only", action="store_true", help="report, do not build")
     ap.add_argument("--force", action="store_true", help="rebuild even when verified")
     a = ap.parse_args(argv)
 
-    if a.scan:
+    if a.best:
+        b = best_from_reports()
+        if not b:
+            print(json.dumps({"ok": False, "reason": "no_round_reports"}, indent=2))
+            return 1
+        tags = [b["tag"]]
+    elif a.scan:
         tags = discover_tags()
     elif a.adapter_id:
         tags = [a.adapter_id]
     else:
-        ap.error("need --adapter-id or --scan")
+        ap.error("need --adapter-id, --scan or --best")
 
     results = [ensure(t, check_only=a.check_only, force=a.force) for t in tags]
     ok = all(r.get("status") in ("exists", "rebuilt") for r in results)

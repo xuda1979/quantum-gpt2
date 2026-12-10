@@ -84,3 +84,32 @@ def test_ensure_check_only_does_not_build(tmp_path, monkeypatch):
     r = E.ensure("x", check_only=True)
     assert r["status"] == "stale"
     assert r["action"] == "would_rebuild"
+
+
+def test_best_from_reports_ranks_full_dual_style_over_partial(tmp_path, monkeypatch):
+    monkeypatch.setattr(E, "REPO", str(tmp_path))
+    (tmp_path / "results").mkdir()
+    # Full dual-style report: hard 25 + qhe 54 = 79.
+    (tmp_path / "results/round_report_good.md").write_text(
+        "## TRUE evaluation (aligned grader, frozen IBM-139)\n\n"
+        "| style | passed | total | rate |\n"
+        "|---|---|---|---|\n"
+        "| hard_instruction | 25 | 139 | 18.0% |\n"
+        "| qhe_completion | 54 | 139 | 38.9% |\n\n"
+        "## SAPO rollout problem list\n\n"
+        "| # | task_id | driver |\n|---|---|---|\n"
+        "| 1 | qiskitHumanEval/1 | removed_api_import |\n"
+    )
+    # Single-style report with a high qhe number that must NOT win: 60 total, 1 style.
+    (tmp_path / "results/round_report_qheonly.md").write_text(
+        "## TRUE evaluation\n\n"
+        "| style | passed | total | rate |\n|---|---|---|---|\n"
+        "| qhe_completion | 60 | 139 | 43% |\n"
+    )
+    b = E.best_from_reports()
+    assert b["tag"] == "good"
+    assert b["n_styles"] == 2
+    assert b["total"] == 79
+    assert b["styles"] == {"hard_instruction": 25, "qhe_completion": 54}
+    # SAPO table must not leak into styles (task_id cells are not style names).
+    assert "qiskitHumanEval/1" not in b["styles"]

@@ -112,6 +112,13 @@ def verify(tag: str) -> dict:
     return out
 
 
+def _nonempty_file(p):
+    try:
+        return os.path.isfile(p) and os.path.getsize(p) > 0
+    except OSError:
+        return False
+
+
 def sources_for(tag: str) -> tuple[list[str], str]:
     """Return (sources, provenance).
 
@@ -119,6 +126,10 @@ def sources_for(tag: str) -> tuple[list[str], str]:
     rerun is byte-identical to what was verified (otherwise a heuristic rebuild
     silently changes the dataset, e.g. c40 134 -> 148 rows). Only when there is
     no receipt do we fall back to discovery.
+
+    Sources are admitted only when non-empty: a zero-byte corpus makes
+    build_sft_dataset.py reject the build (train_ready=false, rc=1) forever,
+    deadlocking the SFT branch on that tag.
     """
     receipt = _paths(tag)["receipt"]
     if os.path.isfile(receipt):
@@ -127,18 +138,19 @@ def sources_for(tag: str) -> tuple[list[str], str]:
             recorded = [s.get("path") for s in rcpt.get("sources", [])]
             recorded = [s if os.path.isabs(s) else os.path.join(REPO, s)
                         for s in recorded if s]
-            if recorded and all(os.path.isfile(s) for s in recorded):
+            recorded = [s for s in recorded if _nonempty_file(s)]
+            if recorded:
                 return recorded, "receipt"
         except Exception:  # noqa: BLE001
             pass
     srcs = [SYNTH]
-    if os.path.isfile(MIGRATION):
+    if _nonempty_file(MIGRATION):
         srcs.append(MIGRATION)
     for k in _paths(tag)["knowledge"]:
-        if os.path.isfile(k):
+        if _nonempty_file(k):
             srcs.append(k)
             break
-    return [s for s in srcs if os.path.isfile(s)], "discovery"
+    return [s for s in srcs if _nonempty_file(s)], "discovery"
 
 
 def _load_receipt(tag: str):
